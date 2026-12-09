@@ -207,9 +207,40 @@ function Particles() {
 
 function Section1() {
   const [lineExpanded, setLineExpanded] = useState(false);
+  const brandRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineExpanded(true);
+  }, []);
+
+  // 品牌區塊自動縮放：LINE 等 App 內建瀏覽器會依使用者字體設定放大文字（不受 text-size-adjust 影響），
+  // 導致 logo＋中文名超出畫面被切掉。這裡實際量寬度，超出時等比例縮小字級，確保整塊塞得進畫面。
+  useEffect(() => {
+    const el = brandRef.current;
+    if (!el) return;
+    const baseSize = (k: number) => `calc(clamp(1.8rem, calc((100vw - 60px) / 9.2), 4rem) * ${k})`;
+    const fit = () => {
+      let k = 1;
+      el.style.fontSize = baseSize(k);
+      for (let i = 0; i < 3; i++) {
+        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+        const kids = Array.from(el.children) as HTMLElement[];
+        const need = kids.reduce((sum, c) => sum + c.getBoundingClientRect().width, 0) + gap * Math.max(kids.length - 1, 0);
+        // 外層 section 是 items-center（寬度隨內容撐開），所以可用寬度要用 section 扣掉左右 padding 來算
+        const sec = el.closest('section') as HTMLElement | null;
+        const cs = sec ? getComputedStyle(sec) : null;
+        const avail = sec && cs
+          ? sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
+          : el.getBoundingClientRect().width;
+        if (need <= avail + 1) break;
+        k *= (avail / need) * 0.98;
+        el.style.fontSize = baseSize(k);
+      }
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit);
+    return () => window.removeEventListener('resize', fit);
   }, []);
 
   const scrollToSection3 = () => {
@@ -228,6 +259,7 @@ function Section1() {
       <div className="hero-glow relative z-10 max-w-4xl mx-auto text-center">
         {/* 品牌鎖定組合：圖案 logo 在左，右側兩行（中文名／副標）寬度對齊；中文名為 6 個字 = 6em */}
         <div
+          ref={brandRef}
           className="flex items-center justify-center gap-3 md:gap-6 mb-8 animate-fade-in"
           style={{ fontSize: 'clamp(1.8rem, calc((100vw - 60px) / 9.2), 4rem)', animationDelay: '0.3s' }}
         >
