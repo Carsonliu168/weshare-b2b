@@ -213,25 +213,34 @@ function Section1() {
     setLineExpanded(true);
   }, []);
 
-  // 品牌區塊自動縮放：LINE 等 App 內建瀏覽器會依使用者字體設定放大文字（不受 text-size-adjust 影響），
-  // 導致 logo＋中文名超出畫面被切掉。這裡實際量寬度，超出時等比例縮小字級，確保整塊塞得進畫面。
+  // 品牌區塊自動縮放：LINE 等 App 內建瀏覽器會依使用者字體設定只放大「文字」（不受 text-size-adjust 影響），
+  // 但文字外框（6em）和 logo 不會跟著變大，於是文字溢出被切掉。
+  // 作法：1) 量出文字實際被放大的倍數，把文字框加寬到能裝下文字；2) 整塊若比畫面寬，等比例縮小字級。
   useEffect(() => {
     const el = brandRef.current;
     if (!el) return;
+    const textBox = el.querySelector('[data-brand-text]') as HTMLElement | null;
     const baseSize = (k: number) => `calc(clamp(1.8rem, calc((100vw - 60px) / 9.2), 4rem) * ${k})`;
+    const availWidth = () => {
+      // 外層 section 是 items-center（寬度隨內容撐開），所以可用寬度用 section 扣掉左右 padding 來算
+      const sec = el.closest('section') as HTMLElement | null;
+      if (!sec) return el.getBoundingClientRect().width;
+      const cs = getComputedStyle(sec);
+      return sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    };
     const fit = () => {
       let k = 1;
       el.style.fontSize = baseSize(k);
+      if (textBox) {
+        textBox.style.width = '6em';
+        const boost = textBox.scrollWidth / Math.max(textBox.clientWidth, 1);
+        if (boost > 1.01) textBox.style.width = `${(6 * boost).toFixed(3)}em`;
+      }
       for (let i = 0; i < 3; i++) {
         const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
         const kids = Array.from(el.children) as HTMLElement[];
-        const need = kids.reduce((sum, c) => sum + c.getBoundingClientRect().width, 0) + gap * Math.max(kids.length - 1, 0);
-        // 外層 section 是 items-center（寬度隨內容撐開），所以可用寬度要用 section 扣掉左右 padding 來算
-        const sec = el.closest('section') as HTMLElement | null;
-        const cs = sec ? getComputedStyle(sec) : null;
-        const avail = sec && cs
-          ? sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-          : el.getBoundingClientRect().width;
+        const need = kids.reduce((sum, c) => sum + Math.max(c.getBoundingClientRect().width, c.scrollWidth), 0) + gap * Math.max(kids.length - 1, 0);
+        const avail = availWidth();
         if (need <= avail + 1) break;
         k *= (avail / need) * 0.98;
         el.style.fontSize = baseSize(k);
@@ -270,7 +279,7 @@ function Section1() {
             className="shrink-0 object-contain"
             style={{ height: '1.9em', width: '1.9em' }}
           />
-          <div className="text-left" style={{ width: '6em', lineHeight: 1.1 }}>
+          <div data-brand-text className="text-left" style={{ width: '6em', lineHeight: 1.1 }}>
             <h1 className="font-playfair text-white font-bold break-keep" style={{ fontSize: '1em' }}>
               維訊國際數位
               <span
