@@ -49,8 +49,6 @@ const mediaLogos = [
   { name: 'Asahi Shimbun', zh: '朝日新聞', file: 'asahi.png' },
   { name: 'JIJI Press', zh: '時事通訊社', file: 'jiji.png' },
   { name: 'Sankei News', zh: '產經新聞', file: 'sankei.png' },
-  { name: 'JoongAng Ilbo', zh: '中央日報', file: 'joongang.png' },
-  { name: 'Chosun Ilbo', zh: '朝鮮日報', file: 'chosun.png' },
 ];
 
 function MediaLogoMarquee() {
@@ -317,7 +315,7 @@ function Section1() {
             <div className="font-inter text-white/70 text-sm mt-2">免技術門檻</div>
           </div>
           <div className="text-center py-4 sm:py-0">
-            <AnimatedCounter end={4} />
+            <AnimatedCounter end={2} />
             <div className="font-inter text-white/70 text-sm mt-2">核心增長引擎</div>
           </div>
         </div>
