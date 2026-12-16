@@ -17,13 +17,13 @@ export default function Pricing() {
             選擇適合您規模的買家情報服務
           </h1>
           <p className="font-inter text-white/70 leading-relaxed">
-            從單一市場試水溫，到多國同步開發——四種方案，對應不同階段的海外業務需求。
+            從單一市場試水溫，到多國同步開發——三種方案，對應不同階段的海外業務需求。
             每位客戶的目標市場、產業與資源投入不同，我們先了解您的預算與需求，
             再建議最適合的方案。
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 mb-16">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 mb-16">
           {tiers.map((tier, i) => (
             <div
               key={i}
@@ -69,7 +69,7 @@ export default function Pricing() {
         <div className="max-w-3xl mx-auto bg-white/5 border border-gold/20 rounded-xl p-8 mb-16">
           <h2 className="font-playfair text-gold text-xl font-bold mb-3">從最適合您的起點開始</h2>
           <p className="font-inter text-white/70 text-sm leading-relaxed">
-            四個方案由低至高逐級包含：每一級涵蓋前一級的全部內容，再加上更進階的情報服務。
+            三個方案由低至高逐級包含：每一級涵蓋前一級的全部內容，再加上更進階的情報服務。
             我們會先了解您的目標市場、業務階段與預算範圍，再建議最適合的起點。
           </p>
         </div>

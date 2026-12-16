@@ -13,7 +13,7 @@ const navItems = [
   { id: 'section-1', label: '執行總覽' },
   { id: 'section-2', label: '媒體實績' },
   { id: 'section-5', label: '競爭優勢' },
-  { id: 'section-3', label: '四階增長引擎' },
+  { id: 'section-3', label: '兩階增長引擎' },
   { id: 'section-4', label: '戰情月報' },
   { id: 'section-6', label: '方案規劃' },
   { id: 'section-faq', label: '常見問題' },
@@ -30,24 +30,10 @@ const stages = [
   },
   {
     number: '02',
-    name: '全球多源採購意圖數據',
-    english: 'Global Purchasing Intent Ingestion',
+    name: '全球海關貿易數據',
+    english: 'Global Trade Data',
     detail:
-      '整合跨境海關提單數據庫，交叉比對篩選具有真實採購意圖的目標公司，並由團隊進一步確認採購決策者身份與聯絡方式。',
-  },
-  {
-    number: '03',
-    name: 'AI 目標帳號行銷矩陣',
-    english: 'AI-Powered Account Intelligence',
-    detail:
-      '運用 AI 模型輔助多源資料交叉比對，鎖定關鍵決策者候選名單，補齊職稱與聯繫方式，交付客戶業務團隊即可直接展開的高精準溝通名單。',
-  },
-  {
-    number: '04',
-    name: '網站企業意圖解密系統',
-    english: 'Corporate IP De-anonymization',
-    detail:
-      '追蹤造訪客戶網站的企業 IP 特徵，對點擊 PR 連結的匿名買家進行企業域名反向追蹤，定期彙整進戰情報告通知業務團隊，持續掌握潛在商機。',
+      '整合跨境海關提單數據庫，交叉比對篩選目標公司，並由團隊進一步確認採購決策者身份與聯絡方式。',
   },
 ];
 
@@ -407,7 +393,7 @@ function Section3() {
           維訊數據引擎：全路徑商機鎖定
         </h2>
 
-        <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="grid md:grid-cols-2 gap-4 mb-8">
           {stages.map((stage, index) => (
             <button
               key={stage.number}
@@ -457,27 +443,14 @@ function Section3() {
 
 function Section4() {
   return (
-    <section id="section-4" className="min-h-screen w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
+    <section id="section-4" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
       <div className="max-w-6xl mx-auto">
         <h2 className="font-playfair text-navy font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
           維訊全球商務戰情報告
         </h2>
-        <p className="font-inter text-text-muted text-center mb-4">
-          以下為戰情報告版面示意，實際交付格式與內容依訂閱方案而定
+        <p className="font-inter text-text-muted text-center">
+          實際交付格式與內容依訂閱方案而定
         </p>
-        <p className="font-inter text-text-muted/70 text-center text-xs mb-12">
-          * 客戶資料依保密協議處理，圖表為示意數據
-        </p>
-
-        <picture>
-          <source media="(min-width: 768px)" srcSet="/report-demo-desktop.png" />
-          <img
-            src="/report-demo-mobile.png"
-            alt="維訊全球商務戰情報告示意：全球海關提單定期監控分析、企業訪客識別趨勢、匿名企業訪客意圖解密"
-            className="w-full rounded-xl border border-gold/20"
-            loading="lazy"
-          />
-        </picture>
       </div>
     </section>
   );
@@ -489,7 +462,7 @@ function Section5() {
       label: '買家身份識別',
       traditional: '無買家身份識別',
       saas: '不知道如何精準觸達海外客群',
-      weshare: 'AI 買家意圖識別與追蹤',
+      weshare: 'AI 買家情報蒐集',
     },
     {
       label: '全球媒體矩陣',
@@ -608,7 +581,7 @@ function Section6() {
           依業務規模與目標市場量身規劃，由維訊團隊產製並定期交付戰情報告
         </p>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {tiers.map((tier, i) => (
             <div
               key={i}
@@ -782,7 +755,6 @@ function ContactSection() {
                 <option value="">請選擇方案</option>
                 <option value="tier1">基礎版 — 全球媒體聲量方案</option>
                 <option value="tier2">進階版 — 定向情報服務</option>
-                <option value="tier3">專業版 — 匿名解密戰情室</option>
                 <option value="tier4">旗艦版 — 國際擴張全方位夥伴</option>
                 <option value="custom">客製化需求</option>
               </select>
