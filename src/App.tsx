@@ -30,8 +30,8 @@ const stages = [
   },
   {
     number: '02',
-    name: '全球海關貿易數據',
-    english: 'Global Trade Data',
+    name: '全球採購足跡情報',
+    english: 'Global Buyer Footprint Intelligence',
     detail:
       '整合跨境海關提單數據庫，交叉比對篩選目標公司，並由團隊進一步確認採購決策者身份與聯絡方式。',
   },
