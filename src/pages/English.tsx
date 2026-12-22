@@ -1,13 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { faqsEn } from '../data/faqsEn';
+import QuoteForm from '../components/QuoteFormEn';
 
 // English landing page for weshareai.tw/en
 // Audience: overseas (mainly US) companies that want press release distribution in Asia.
 // Scope: press release distribution only. No prices, no buyer-intelligence services.
 
 const EMAIL = 'weshareai168@gmail.com';
-const QUOTE_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Press release distribution in Asia: quote request')}`;
+const QUOTE_HREF = '#get-a-quote';
+const FORM_ENDPOINT = 'https://formspree.io/f/mojgvbdw'; // same Formspree inbox as the Chinese site's contact form
 const ACCENT = '#1F3A68';
 
 const markets = [
@@ -25,7 +27,7 @@ const markets = [
 
 const reasons = [
   { title: 'Based in Asia.', body: 'Our team is in Taichung, Taiwan, on Asian business hours (GMT+8). We read and write Chinese natively and know how local outlets work.' },
-  { title: 'A person, not a portal.', body: 'You deal with one contact who edits your release, handles translation and picks the outlets with you. No self-serve forms.' },
+  { title: 'A person, not a portal.', body: 'You deal with one contact who edits your release, handles translation and picks the outlets with you.' },
   { title: 'You approve the final text.', body: 'Every translated version is sent to you for sign-off before anything is published. Nothing goes out without your OK.' },
   { title: 'A report you can forward.', body: 'After distribution you receive a report with every live link, organized by market, ready to share with your team or client.' },
 ];
@@ -250,18 +252,18 @@ export default function English() {
           </div>
         </section>
 
-        {/* 9. Contact */}
-        <section className="text-white" style={{ backgroundColor: ACCENT }}>
-          <div className="max-w-3xl mx-auto px-6 py-20 text-center">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4">Ready to reach Asia?</h2>
-            <p className="mb-8 text-white/85">
-              Tell us about your announcement and target markets. We reply within 1 business day, and send outlet suggestions and a quote within 3 business days.
-            </p>
-            <a href={QUOTE_HREF} className="inline-block rounded-md px-6 py-3 font-semibold bg-white" style={{ color: ACCENT }}>
-              Get a quote
-            </a>
-            <div className="mt-10 space-y-1 text-white/85">
-              <p>Email: <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a></p>
+        {/* 9. Contact + quote form */}
+        <section id="get-a-quote" className="scroll-mt-16 text-white" style={{ backgroundColor: ACCENT }}>
+          <div className="max-w-3xl mx-auto px-6 py-20">
+            <div className="text-center">
+              <h2 className="text-2xl md:text-3xl font-semibold mb-4">Ready to reach Asia?</h2>
+              <p className="mb-10 text-white/85">
+                Tell us about your announcement and target markets. We reply within 1 business day, and send outlet suggestions and a quote within 3 business days.
+              </p>
+            </div>
+            <QuoteForm endpoint={FORM_ENDPOINT} accent={ACCENT} email={EMAIL} />
+            <div className="mt-10 space-y-1 text-center text-white/85">
+              <p>Prefer email? <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a></p>
               <p>Phone: <a href="tel:+886436074568" className="underline">+886-4-3607-4568</a></p>
               <p>Taichung, Taiwan (GMT+8)</p>
             </div>
