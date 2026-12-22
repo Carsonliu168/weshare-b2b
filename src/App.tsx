@@ -809,7 +809,7 @@ function Footer() {
           版權所有 · All Rights Reserved
         </p>
         <p className="font-inter text-white/50 text-xs">
-          Weshare International Digital Co., Ltd. · 未經授權，禁止轉載或複製本站任何內容
+          WeShare Digital Co., Ltd. · 未經授權，禁止轉載或複製本站任何內容
         </p>
       </div>
     </footer>

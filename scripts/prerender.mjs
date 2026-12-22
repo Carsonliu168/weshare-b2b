@@ -111,7 +111,7 @@ async function main() {
     if (route.path === '/en') {
       html = html
         .replace('"name": "維訊國際數位有限公司"', () => '"name": "WeShare Digital Co., Ltd."')
-        .replace('"alternateName": "Weshare International Digital"', () => '"alternateName": "維訊國際數位有限公司"')
+        .replace('"alternateName": "WeShare Digital Co., Ltd."', () => '"alternateName": "維訊國際數位有限公司"')
         .replace('"addressLocality": "台中市"', () => '"addressLocality": "Taichung"')
         .replace(/"description": "涵蓋全球[^"]*"/, () => '"description": "Press release translation and distribution across Asia and worldwide, based in Taichung, Taiwan."')
         .replace(/"serviceType": \[[^\]]*\]/, () => '"serviceType": ["Press release distribution", "Press release translation"]');
