@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import TopNav from './components/TopNav';
+import ContactFormZh from './components/ContactFormZh';
 import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
@@ -670,43 +671,6 @@ function FAQSection() {
 }
 
 function ContactSection() {
-  const [formData, setFormData] = useState({ name: '', company: '', service: '', contact: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleSubmit = async () => {
-    if (sending) return;
-    if (!formData.name.trim() || !formData.company.trim() || !formData.contact.trim()) {
-      setError('請填寫姓名、公司名稱與聯絡方式（標示 * 的欄位）。');
-      return;
-    }
-    setError('');
-    setSending(true);
-    try {
-      const response = await fetch('https://formspree.io/f/mojgvbdw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          姓名: formData.name,
-          公司名稱: formData.company,
-          服務需求: formData.service,
-          聯絡方式: formData.contact,
-        }),
-      });
-      if (response.ok) {
-        setSubmitted(true);
-      } else {
-        setError('送出失敗，請稍後再試，或直接寄信至 weshareai168@gmail.com。');
-      }
-    } catch (err) {
-      console.error('Form submission error:', err);
-      setError('網路連線異常，送出失敗。請稍後再試，或直接寄信至 weshareai168@gmail.com。');
-    } finally {
-      setSending(false);
-    }
-  };
-
   return (
     <section id="section-contact" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
       <div className="max-w-2xl mx-auto">
@@ -716,78 +680,7 @@ function ContactSection() {
         <p className="font-inter text-text-muted text-center mb-12">
           填寫以下資料，維訊專員將於 24 小時內與您聯繫
         </p>
-        {submitted ? (
-          <div className="bg-navy rounded-xl p-12 text-center border-2 border-gold gold-box-glow">
-            <CheckCircle className="w-16 h-16 text-gold mx-auto mb-4" />
-            <h3 className="font-playfair text-2xl text-gold font-bold mb-2">感謝您的諮詢！</h3>
-            <p className="font-inter text-white/70">我們的專員將於 24 小時內與您聯繫。</p>
-          </div>
-        ) : (
-          <div className="bg-white rounded-xl p-8 border-2 border-navy/20 shadow-lg space-y-5">
-            <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">姓名 *</label>
-              <input
-                type="text"
-                placeholder="您的姓名"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-            <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">公司名稱 *</label>
-              <input
-                type="text"
-                placeholder="您的公司名稱"
-                value={formData.company}
-                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-            <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">服務需求</label>
-              <select
-                value={formData.service}
-                onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors bg-white"
-              >
-                <option value="">請選擇方案</option>
-                <option value="tier1">基礎版 — 全球媒體聲量方案</option>
-                <option value="tier2">進階版 — 定向情報服務</option>
-                <option value="tier4">旗艦版 — 國際擴張全方位夥伴</option>
-                <option value="custom">客製化需求</option>
-              </select>
-            </div>
-            <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">聯絡方式 *（Email 或電話）</label>
-              <input
-                type="text"
-                placeholder="your@email.com 或 0912-345-678"
-                value={formData.contact}
-                onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
-            </div>
-            {error && (
-              <p role="alert" className="font-inter text-sm text-red-600 text-center">
-                {error}
-              </p>
-            )}
-            <button
-              onClick={handleSubmit}
-              disabled={sending}
-              className="w-full py-4 bg-navy text-white font-inter font-semibold rounded-lg hover:bg-gold hover:text-navy transition-all duration-300 text-lg disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {sending ? '送出中…' : '立即諮詢'}
-            </button>
-            <p className="font-inter text-text-muted text-sm text-center">
-              或直接來電：<a href="tel:+886-4-36074568" className="text-navy font-semibold underline">04-36074568</a>
-            </p>
-            <p className="font-inter text-text-muted text-xs text-center">
-              或直接寄信至：<a href="mailto:weshareai168@gmail.com" className="text-gold underline">weshareai168@gmail.com</a>
-            </p>
-          </div>
-        )}
+        <ContactFormZh />
       </div>
     </section>
   );
