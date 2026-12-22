@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-do
 import TopNav from './components/TopNav';
 import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
+import English from './pages/English';
 import {
   XCircle,
   CheckCircle,
@@ -888,6 +889,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/faq" element={<FAQ />} />
+        <Route path="/en" element={<English />} />
       </Routes>
     </BrowserRouter>
   );

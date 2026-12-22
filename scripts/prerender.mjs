@@ -42,11 +42,24 @@ const routes = [
     description: '關於維訊全球媒體發稿、AI 買家情報服務、戰情報告交付流程的常見問題整理。',
     faqSchema: true, // 同一組問答只標記一處（Google 規範），首頁不重複標記
   },
+  {
+    // 英文頁（給想進亞洲市場的外國企業，只談新聞發佈）
+    path: '/en',
+    url: 'https://www.weshareai.tw/en',
+    componentKey: 'English',
+    outFile: 'dist/en/index.html',
+    lang: 'en',
+    title: 'Asia Press Release Distribution from Taiwan | Weshare International Digital',
+    description: 'Translate and distribute your press release across Taiwan, Hong Kong, Mainland China, Japan and Southeast Asia. One contact, local-language editing, and a full report of live links.',
+    ogImage: 'https://www.weshareai.tw/en/og-image.jpg',
+    faqKey: 'faqsEn',
+  },
 ];
 
 async function main() {
-  const { HomePage, Pricing, FAQ, faqs } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
-  const components = { HomePage, Pricing, FAQ };
+  const { HomePage, Pricing, FAQ, faqs, English, faqsEn } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
+  const components = { HomePage, Pricing, FAQ, English };
+  const faqLists = { faqs, faqsEn };
 
   const indexPath = resolve(root, 'dist/index.html');
   const templateHtml = readFileSync(indexPath, 'utf-8');
@@ -87,13 +100,28 @@ async function main() {
     html = setMeta(html, 'property', 'og:url', route.url);
     html = setMeta(html, 'name', 'twitter:title', route.title);
     html = setMeta(html, 'name', 'twitter:description', shareDesc);
+    if (route.ogImage) {
+      html = setMeta(html, 'property', 'og:image', route.ogImage);
+      html = setMeta(html, 'name', 'twitter:image', route.ogImage);
+    }
+    if (route.lang) {
+      html = html.replace('<html lang="zh-TW">', () => `<html lang="${route.lang}">`);
+    }
+    // 中英文頁互相標示語言版本（hreflang），首頁與 /en 對應
+    if (route.path === '/' || route.path === '/en') {
+      html = html.replace(
+        '</head>',
+        '<link rel="alternate" hreflang="zh-TW" href="https://www.weshareai.tw/" />\n    <link rel="alternate" hreflang="en" href="https://www.weshareai.tw/en" />\n  </head>'
+      );
+    }
 
     // FAQPage 結構化資料：直接取自 src/data/faqs.ts，與頁面上顯示的問答永遠一致
-    if (route.faqSchema) {
+    if (route.faqSchema || route.faqKey) {
+      const list = route.faqKey ? faqLists[route.faqKey] : faqs;
       const faqJson = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({
+        mainEntity: list.map((f) => ({
           '@type': 'Question',
           name: f.q,
           acceptedAnswer: { '@type': 'Answer', text: f.a },
