@@ -12,24 +12,43 @@ const QUOTE_HREF = '#get-a-quote';
 const FORM_ENDPOINT = 'https://formspree.io/f/mojgvbdw'; // same Formspree inbox as the Chinese site's contact form
 const ACCENT = '#1F3A68';
 
-const markets = [
-  { name: 'Taiwan', lang: 'Traditional Chinese', outlets: 'National and business outlets such as Central News Agency (CNA), Economic Daily News, Commercial Times and China Times.' },
-  { name: 'Hong Kong & Macau', lang: 'Traditional Chinese and English', outlets: 'Outlets such as Yahoo Hong Kong, Sina Hong Kong and Macau Business.' },
-  { name: 'Mainland China', lang: 'Simplified Chinese', outlets: "National news and business sites such as Xinhuanet, CCTV.com, People's Daily Online, China Daily, Global Times, China News Service, The Paper, Yicai and 36Kr." },
-  { name: 'Japan', lang: 'Japanese', outlets: 'National outlets such as Jiji Press, The Asahi Shimbun and The Sankei Shimbun.' },
-  { name: 'Singapore', lang: 'English', outlets: 'Outlets such as CNA (Channel NewsAsia).' },
-  { name: 'Malaysia', lang: 'English, Malay and Chinese', outlets: 'Outlets such as Bernama, Sin Chew Daily and Malay Mail.' },
-  { name: 'Philippines', lang: 'English', outlets: 'Outlets such as The Manila Times.' },
-  { name: 'Vietnam', lang: 'Vietnamese and English', outlets: 'Outlets such as VietnamPlus and Viet Nam News.' },
-  { name: 'Thailand', lang: 'Thai and English', outlets: 'Outlets such as Bangkok Post.' },
-  { name: 'Indonesia', lang: 'Indonesian and English', outlets: 'Outlets such as Antara.' },
+const marketGroups = [
+  {
+    region: 'East Asia',
+    items: [
+      { name: 'Taiwan', lang: 'Traditional Chinese', outlets: 'Central News Agency (CNA), Economic Daily News, Commercial Times, China Times' },
+      { name: 'Hong Kong & Macau', lang: 'Traditional Chinese and English', outlets: 'Yahoo Hong Kong, Sina Hong Kong, Macau Business' },
+      { name: 'Mainland China', lang: 'Simplified Chinese', outlets: "Xinhuanet, CCTV.com, People's Daily Online, China Daily, Global Times, China News Service, The Paper, Yicai, 36Kr" },
+      { name: 'Japan', lang: 'Japanese', outlets: 'Jiji Press, The Asahi Shimbun, The Sankei Shimbun' },
+    ],
+  },
+  {
+    region: 'Southeast Asia',
+    items: [
+      { name: 'Singapore', lang: 'English', outlets: 'CNA (Channel NewsAsia)' },
+      { name: 'Malaysia', lang: 'English, Malay and Chinese', outlets: 'Bernama, Sin Chew Daily, Malay Mail' },
+      { name: 'Philippines', lang: 'English', outlets: 'The Manila Times' },
+      { name: 'Vietnam', lang: 'Vietnamese and English', outlets: 'VietnamPlus, Viet Nam News' },
+      { name: 'Thailand', lang: 'Thai and English', outlets: 'Bangkok Post' },
+      { name: 'Indonesia', lang: 'Indonesian and English', outlets: 'Antara' },
+    ],
+  },
+  {
+    region: 'Beyond Asia',
+    items: [
+      { name: 'India', lang: 'English and Hindi', outlets: 'Hindustan Times, The Hindu, Livemint' },
+      { name: 'Australia & New Zealand', lang: 'English', outlets: 'AAP, Yahoo Australia' },
+      { name: 'North America & Europe', lang: 'English and major European languages', outlets: 'AP, Reuters, AFP, Financial Times, Yahoo' },
+      { name: 'Middle East, Africa & Latin America', lang: 'Local languages', outlets: 'Regional packages available on request' },
+    ],
+  },
 ];
 
 const reasons = [
   { title: 'Based in Asia.', body: 'Our team is in Taichung, Taiwan, on Asian business hours (GMT+8). We read and write Chinese natively and know how local outlets work.' },
   { title: 'A person, not a portal.', body: 'You deal with one contact who edits your release, handles translation and picks the outlets with you.' },
   { title: 'You approve the final text.', body: 'Every translated version is sent to you for sign-off before anything is published. Nothing goes out without your OK.' },
-  { title: 'A report you can forward.', body: 'After distribution you receive a report with every live link, organized by market, ready to share with your team or client.' },
+  { title: 'Transparent reporting.', body: 'After distribution you receive a report with every published link, organized by market, ready to share with your team or client.' },
 ];
 
 const steps = [
@@ -76,7 +95,7 @@ export default function English() {
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
           <a href="/en" className="font-semibold text-slate-900 tracking-tight whitespace-nowrap">
-            Weshare<span className="hidden sm:inline"> International Digital</span>
+            WeShare<span className="hidden sm:inline"> Digital</span>
           </a>
           <nav className="flex items-center gap-4 text-sm whitespace-nowrap">
             <a href="#how-it-works" className="hidden sm:inline text-slate-600 hover:text-slate-900">How it works</a>
@@ -106,6 +125,9 @@ export default function English() {
               <p className="text-lg text-slate-700 mb-8">
                 We translate your press release into the right local languages and distribute it to media in Taiwan, Hong Kong, Mainland China, Japan and Southeast Asia. One point of contact from start to finish, and a report of every live link.
               </p>
+              <p className="text-sm text-slate-600 mb-8">
+                Asia is our focus, not our limit. We also distribute to North America, Europe, the Middle East, Africa, Latin America, India, and Australia and New Zealand.
+              </p>
               <div className="flex flex-wrap gap-3">
                 <QuoteButton />
                 <a href="#how-it-works" className="inline-block rounded-md px-6 py-3 font-semibold border border-slate-300 text-slate-800 hover:bg-slate-50">
@@ -125,6 +147,9 @@ export default function English() {
                 <img key={l.file} src={`/logos/${l.file}`} alt={l.name} title={l.name} className="h-6 md:h-7 w-auto max-w-[120px] md:max-w-[150px] object-contain" loading="lazy" />
               ))}
             </div>
+            <p className="text-center text-xs text-slate-500 mt-6">
+              Available outlets vary by market, topic and each outlet's own requirements. Releases are published in press release or partner news sections, not as editorial coverage.
+            </p>
           </div>
         </section>
 
@@ -150,19 +175,23 @@ export default function English() {
           <div className="max-w-6xl mx-auto px-6 py-20">
             <SectionTitle>Markets we cover</SectionTitle>
             <img src="/en/markets-skyline.jpg" alt="Skylines of Taipei, Hong Kong, Tokyo, Singapore, Kuala Lumpur and Bangkok" className="w-full h-auto mb-10 mix-blend-multiply" loading="lazy" />
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {markets.map((m) => (
-                <div key={m.name} className="bg-white rounded-lg border border-slate-200 p-5">
-                  <h3 className="font-semibold text-slate-900">{m.name}</h3>
-                  <p className="text-sm mb-2" style={{ color: ACCENT }}>{m.lang}</p>
-                  <p className="text-sm">{m.outlets}</p>
+            <div className="space-y-10">
+              {marketGroups.map((g) => (
+                <div key={g.region}>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-4">{g.region}</h3>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {g.items.map((m) => (
+                      <div key={m.name} className="bg-white rounded-lg border border-slate-200 p-4">
+                        <h4 className="font-semibold text-slate-900">{m.name}</h4>
+                        <p className="text-xs mb-2" style={{ color: ACCENT }}>{m.lang}</p>
+                        <p className="text-sm">{m.outlets}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
-            <p className="mt-8">
-              <span className="font-semibold text-slate-900">Also available:</span> India, Australia and New Zealand, and global wires including AP and Reuters when you want one release to reach several regions.
-            </p>
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-8 text-sm text-slate-500">
               Releases appear in each outlet's press release or corporate news section. This is paid distribution, not editorial coverage.
             </p>
           </div>
@@ -219,7 +248,8 @@ export default function English() {
           <div className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
             <img src="/en/report.jpg" alt="Distribution report shown on a laptop and a tablet" className="w-full h-auto rounded-lg" loading="lazy" />
             <div>
-              <SectionTitle>Your distribution report</SectionTitle>
+              <SectionTitle>Transparent Reporting. Every Placement Accounted For.</SectionTitle>
+              <p className="mb-4">Receive a full distribution report with published links, key placement screenshots and market-by-market results.</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Every published link, grouped by market and outlet</li>
                 <li>Screenshots of key placements</li>
@@ -273,7 +303,7 @@ export default function English() {
 
       <footer className="border-t border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-slate-500 flex flex-wrap justify-between gap-2">
-          <span>© Weshare International Digital Co., Ltd.</span>
+          <span>© WeShare Digital Co., Ltd.</span>
           <Link to="/" className="hover:text-slate-800" hrefLang="zh-TW">中文網站</Link>
         </div>
       </footer>

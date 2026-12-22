@@ -49,7 +49,7 @@ const routes = [
     componentKey: 'English',
     outFile: 'dist/en/index.html',
     lang: 'en',
-    title: 'Asia Press Release Distribution from Taiwan | Weshare International Digital',
+    title: 'Asia Press Release Distribution from Taiwan | WeShare Digital',
     description: 'Translate and distribute your press release across Taiwan, Hong Kong, Mainland China, Japan and Southeast Asia. One contact, local-language editing, and a full report of live links.',
     ogImage: 'https://www.weshareai.tw/en/og-image.jpg',
     faqKey: 'faqsEn',
@@ -106,6 +106,15 @@ async function main() {
     }
     if (route.lang) {
       html = html.replace('<html lang="zh-TW">', () => `<html lang="${route.lang}">`);
+    }
+    // 英文頁用 Carson 指定的英文公司名（結構化資料也一致）
+    if (route.path === '/en') {
+      html = html
+        .replace('"name": "維訊國際數位有限公司"', () => '"name": "WeShare Digital Co., Ltd."')
+        .replace('"alternateName": "Weshare International Digital"', () => '"alternateName": "維訊國際數位有限公司"')
+        .replace('"addressLocality": "台中市"', () => '"addressLocality": "Taichung"')
+        .replace(/"description": "涵蓋全球[^"]*"/, () => '"description": "Press release translation and distribution across Asia and worldwide, based in Taichung, Taiwan."')
+        .replace(/"serviceType": \[[^\]]*\]/, () => '"serviceType": ["Press release distribution", "Press release translation"]');
     }
     // 中英文頁互相標示語言版本（hreflang），首頁與 /en 對應
     if (route.path === '/' || route.path === '/en') {

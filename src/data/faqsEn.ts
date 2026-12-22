@@ -30,10 +30,10 @@ export const faqsEn = [
   },
   {
     q: 'Do you cover South Korea?',
-    a: 'Not at this time.',
+    a: "South Korea is available on request. Tell us what you need and we'll send a separate quote.",
   },
   {
-    q: 'Will this help my brand appear in AI search?',
-    a: "Published releases on established news sites can be indexed by search engines and AI assistants. We format releases to be easy for them to read, but we can't promise any specific result.",
+    q: 'Will press release distribution improve our visibility in Google and AI search?',
+    a: "Publishing on established media sites can expand your brand's online presence and create more public references that search engines and AI systems can find. Indexing, search rankings and AI citations depend on many factors, so we can't guarantee them.",
   },
 ];

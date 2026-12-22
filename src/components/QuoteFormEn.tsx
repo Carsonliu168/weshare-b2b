@@ -28,9 +28,13 @@ const MARKETS = [
   'Indonesia',
   'India',
   'Australia & New Zealand',
+  'North America',
+  'Europe',
+  'Other',
   'Not sure yet',
 ];
 
+const OBJECTIVES = ['Product launch', 'Market entry', 'Brand awareness', 'Business partnerships', 'Investor relations', 'Corporate reputation', 'Other'];
 const RELEASE_STATUS = ['I have a release ready', "It's in progress", 'I need help writing it'];
 const TIMING = ['Within 2 weeks', 'Within a month', 'In 1–3 months', 'Not sure yet'];
 const BUDGET = ['Under US$1,000', 'US$1,000–3,000', 'US$3,000–10,000', 'Over US$10,000', 'Not sure yet'];
@@ -94,6 +98,7 @@ export default function QuoteFormEn({ endpoint, accent, email }: Props) {
     country: '',
     industry: '',
     announcement: '',
+    objective: '',
     releaseStatus: '',
     timing: '',
     budget: '',
@@ -140,6 +145,7 @@ export default function QuoteFormEn({ endpoint, accent, email }: Props) {
           Industry: f.industry,
           'Target markets': markets.join(', '),
           Announcement: f.announcement,
+          Objective: f.objective || '-',
           'Release status': f.releaseStatus,
           'Planned timing': f.timing || '-',
           'Budget (USD)': f.budget || '-',
@@ -203,6 +209,10 @@ export default function QuoteFormEn({ endpoint, accent, email }: Props) {
           onChange={(e) => set('announcement')(e.target.value)}
           placeholder="For example: a product launch in Japan and Taiwan in March"
         />
+      </Field>
+
+      <Field label="Primary objective">
+        <Chips options={OBJECTIVES} selected={f.objective ? [f.objective] : []} onToggle={pickOne('objective')} accent={accent} />
       </Field>
 
       <Field label="Do you have a press release?" required>
