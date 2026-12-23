@@ -1,4 +1,5 @@
 import { useState, type ReactNode, type FormEvent } from 'react';
+import { submitInquiry } from '../lib/submitInquiry';
 
 // Quote request form for the English page (/en).
 // Submits to the same Formspree inbox as the Chinese site's contact form.
@@ -39,7 +40,7 @@ const RELEASE_STATUS = ['I have a release ready', "It's in progress", 'I need he
 const TIMING = ['Within 2 weeks', 'Within a month', 'In 1–3 months', 'Not sure yet'];
 const BUDGET = ['Under US$1,000', 'US$1,000–3,000', 'US$3,000–10,000', 'Over US$10,000', 'Not sure yet'];
 
-type Props = { endpoint: string; accent: string; email: string };
+type Props = { accent: string; email: string };
 
 const inputCls =
   'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400';
@@ -90,7 +91,7 @@ function Chips({
   );
 }
 
-export default function QuoteFormEn({ endpoint, accent, email }: Props) {
+export default function QuoteFormEn({ accent, email }: Props) {
   const [f, setF] = useState({
     name: '',
     company: '',
@@ -132,12 +133,7 @@ export default function QuoteFormEn({ endpoint, accent, email }: Props) {
     setError('');
     setSending(true);
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `[英文站詢價] ${f.company} (${f.country})`,
-          '來源': '英文頁 weshareai.tw/en',
+      const ok = await submitInquiry('en', {
           Name: f.name,
           Company: f.company,
           email: f.email,
@@ -151,12 +147,9 @@ export default function QuoteFormEn({ endpoint, accent, email }: Props) {
           'Budget (USD)': f.budget || '-',
           Website: f.website || '-',
           'Phone / WhatsApp': f.phone || '-',
-        }),
-      });
-      if (res.ok) setSent(true);
-      else setError(`Sorry, something went wrong. Please try again or email us at ${email}.`);
-    } catch {
-      setError(`Network error. Please try again or email us at ${email}.`);
+        });
+      if (ok) setSent(true);
+      else setError(`Sorry, your request could not be sent. Please try again or email us at ${email}.`);
     } finally {
       setSending(false);
     }

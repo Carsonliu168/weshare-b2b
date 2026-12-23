@@ -9,7 +9,6 @@ import QuoteForm from '../components/QuoteFormEn';
 
 const EMAIL = 'weshareai168@gmail.com';
 const QUOTE_HREF = '#get-a-quote';
-const FORM_ENDPOINT = 'https://formspree.io/f/mojgvbdw'; // same Formspree inbox as the Chinese site's contact form
 const ACCENT = '#1F3A68';
 
 const marketGroups = [
@@ -291,7 +290,7 @@ export default function English() {
                 Tell us about your announcement and target markets. We reply within 1 business day, and send outlet suggestions and a quote within 3 business days.
               </p>
             </div>
-            <QuoteForm endpoint={FORM_ENDPOINT} accent={ACCENT} email={EMAIL} />
+            <QuoteForm accent={ACCENT} email={EMAIL} />
             <div className="mt-10 space-y-1 text-center text-white/85">
               <p>Prefer email? <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a></p>
               <p>Phone: <a href="tel:+886436074568" className="underline">+886-4-3607-4568</a></p>

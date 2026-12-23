@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import TopNav from './components/TopNav';
+import { submitInquiry } from './lib/submitInquiry';
 import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
@@ -684,17 +685,13 @@ function ContactSection() {
     setError('');
     setSending(true);
     try {
-      const response = await fetch('https://formspree.io/f/mojgvbdw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          姓名: formData.name,
-          公司名稱: formData.company,
-          服務需求: formData.service,
-          聯絡方式: formData.contact,
-        }),
+      const ok = await submitInquiry('zh', {
+        姓名: formData.name,
+        公司名稱: formData.company,
+        服務需求: formData.service,
+        聯絡方式: formData.contact,
       });
-      if (response.ok) {
+      if (ok) {
         setSubmitted(true);
       } else {
         setError('送出失敗，請稍後再試，或直接寄信至 weshareai168@gmail.com。');
