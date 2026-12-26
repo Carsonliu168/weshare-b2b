@@ -4,7 +4,6 @@ import { Menu, Phone, X } from 'lucide-react';
 
 const links = [
   { to: '/', label: '首頁' },
-  { to: '/pricing', label: '訂閱方案' },
   { to: '/faq', label: '常見問題' },
   { to: '/en', label: 'EN' },
 ];

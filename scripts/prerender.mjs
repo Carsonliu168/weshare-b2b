@@ -1,7 +1,7 @@
 // 自動化預渲染腳本
 // 用 React 官方 SSR 功能，把各路由頁面算成靜態 HTML，各自輸出成獨立的 index.html
 // 這樣爬蟲（Google、NotebookLM 等）不需要執行 JavaScript 就能讀到完整內容，
-// 而且 /pricing、/faq 等網址直接訪問或重新整理時，伺服器也能直接找到對應的靜態頁面。
+// 而且 /faq、/en 等網址直接訪問或重新整理時，伺服器也能直接找到對應的靜態頁面。
 // 每次 `npm run build` 都會自動重新執行，永遠跟最新的網站內容同步，不會有過期問題
 
 import { renderToString } from 'react-dom/server';
@@ -22,16 +22,8 @@ const routes = [
     componentKey: 'HomePage',
     outFile: 'dist/index.html',
     title: '國際新聞稿發佈｜AP、Reuters 發稿與海外買家情報｜維訊國際數位',
-    description: '涵蓋全球五大洲 120+ 國家的通訊社媒體發稿，結合 AI 數據智能，為企業、品牌與政府機關提供國際媒體曝光與 B2B 買家情報訂閱服務。',
+    description: '涵蓋全球五大洲 120+ 國家的通訊社媒體發稿，結合 AI 數據智能，為企業、品牌與政府機關提供國際媒體曝光與 B2B 買家情報服務。',
     ogDescription: '全球媒體聲量 × AI 數據智能 = 可量化的商機與影響力', // 首頁社群分享沿用原標語
-  },
-  {
-    path: '/pricing',
-    url: 'https://www.weshareai.tw/pricing',
-    componentKey: 'Pricing',
-    outFile: 'dist/pricing/index.html',
-    title: '國際新聞稿發佈訂閱方案｜維訊國際數位',
-    description: '四種買家情報訂閱方案，依業務規模與目標市場量身規劃。基礎版、進階版、專業版、旗艦版，先了解需求再配置合適方案。',
   },
   {
     path: '/faq',
@@ -39,7 +31,7 @@ const routes = [
     componentKey: 'FAQ',
     outFile: 'dist/faq/index.html',
     title: '國際新聞稿與海外買家情報常見問題｜維訊國際數位',
-    description: '關於維訊全球媒體發稿、AI 買家情報服務、戰情報告交付流程的常見問題整理。',
+    description: '關於維訊全球媒體發稿、海外買家情報與合作流程的常見問題整理。',
     faqSchema: true, // 同一組問答只標記一處（Google 規範），首頁不重複標記
   },
   {
@@ -57,8 +49,8 @@ const routes = [
 ];
 
 async function main() {
-  const { HomePage, Pricing, FAQ, faqs, English, faqsEn } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
-  const components = { HomePage, Pricing, FAQ, English };
+  const { HomePage, FAQ, faqs, English, faqsEn } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
+  const components = { HomePage, FAQ, English };
   const faqLists = { faqs, faqsEn };
 
   const indexPath = resolve(root, 'dist/index.html');
@@ -150,6 +142,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('[prerender] 失敗，改用原本的空殼 index.html（不影響網站正常運作，只是爬蟲抓不到內容）:', err.message);
-  // 刻意不 process.exit(1)，避免預渲染失敗導致整個部署卡住
+  // 失敗就中止部署，正式網站會停在上一個正常版本，避免搜尋引擎讀到空白頁卻沒人發現
+  console.error('[prerender] 失敗，中止部署:', err.message);
+  process.exit(1);
 });

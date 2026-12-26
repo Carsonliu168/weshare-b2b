@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, Link, useLocation } from 'react-router-dom';
 import TopNav from './components/TopNav';
+import ServicesSection from './components/ServicesSection';
 import { submitInquiry } from './lib/submitInquiry';
-import Pricing from './pages/Pricing';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
 import {
@@ -13,33 +13,14 @@ import {
 
 const navItems = [
   { id: 'section-1', label: '執行總覽' },
+  { id: 'section-services', label: '我們的服務' },
   { id: 'section-2', label: '媒體實績' },
   { id: 'section-5', label: '競爭優勢' },
-  { id: 'section-3', label: '兩階增長引擎' },
-  { id: 'section-4', label: '戰情月報' },
-  { id: 'section-6', label: '方案規劃' },
+  { id: 'section-6', label: '合作流程' },
   { id: 'section-faq', label: '常見問題' },
   { id: 'section-contact', label: '立即諮詢' },
 ];
 
-const stages = [
-  {
-    number: '01',
-    name: '權威奠基模組',
-    english: 'Global PR Trust Bait',
-    detail:
-      '部署涵蓋全球五大洲、超過 120 個國家的發稿網絡，以第三方公信力建立品牌權威基礎，為後續買家開發建立信任背書。',
-  },
-  {
-    number: '02',
-    name: '全球採購足跡情報',
-    english: 'Global Buyer Footprint Intelligence',
-    detail:
-      '整合跨境海關提單數據庫，交叉比對篩選目標公司，並由團隊進一步確認採購決策者身份與聯絡方式。',
-  },
-];
-
-import { tiers } from './data/tiers';
 import { faqs } from './data/faqs';
 
 const mediaLogos = [
@@ -133,7 +114,7 @@ function Sidebar({ activeSection }: { activeSection: string }) {
       <div className="p-6 border-b border-gold/20">
         <div className="font-playfair text-gold text-lg font-semibold">維訊國際數位</div>
       </div>
-      <div className="flex-1 py-8 px-4 space-y-2">
+      <div className="flex-1 min-h-0 overflow-y-auto hide-scrollbar py-8 px-4 space-y-2">
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -148,12 +129,6 @@ function Sidebar({ activeSection }: { activeSection: string }) {
           </button>
         ))}
         <div className="pt-3 mt-3 border-t border-gold/20 space-y-2">
-          <Link
-            to="/pricing"
-            className="block px-4 py-3 rounded-lg font-inter text-sm text-white/70 hover:text-gold hover:bg-white/5 transition-all duration-300"
-          >
-            訂閱方案頁面 →
-          </Link>
           <Link
             to="/faq"
             className="block px-4 py-3 rounded-lg font-inter text-sm text-white/70 hover:text-gold hover:bg-white/5 transition-all duration-300"
@@ -238,8 +213,8 @@ function Section1() {
     return () => window.removeEventListener('resize', fit);
   }, []);
 
-  const scrollToSection3 = () => {
-    const element = document.getElementById('section-3');
+  const scrollToServices = () => {
+    const element = document.getElementById('section-services');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -297,7 +272,7 @@ function Section1() {
         </div>
 
         <p className="font-inter text-white/75 text-lg md:text-xl max-w-2xl mx-auto mb-6 animate-fade-in leading-relaxed" style={{ animationDelay: '1s' }}>
-          維訊核心服務：全球新聞稿發佈（涵蓋 AP、路透社等媒體，遍及五大洲 120+ 國家）、AI 海外買家與經銷商情報蒐集、競爭對手市場情報監控——為企業、政府機關與各類品牌提供國際曝光與市場拓展的情報訂閱服務
+          維訊核心服務：全球新聞稿發佈（涵蓋 AP、路透社等媒體，遍及五大洲 120+ 國家）、GEO 新聞稿寫法，以及以海關數據為主的海外買家情報——協助企業、政府機關與各類品牌取得國際曝光、拓展海外市場
         </p>
         <div className="flex flex-wrap justify-center gap-2 mb-12 animate-fade-in" style={{ animationDelay: '1.1s' }}>
           {['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '觀光推廣', '科技新創'].map((tag) => (
@@ -307,7 +282,7 @@ function Section1() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 mb-12 animate-fade-in" style={{ animationDelay: '1.2s' }}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-12 animate-fade-in" style={{ animationDelay: '1.2s' }}>
           <div className="text-center py-4 sm:py-0">
             <AnimatedCounter end={120} suffix="+" />
             <div className="font-inter text-white/70 text-sm mt-2">涵蓋全球國家（五大洲）</div>
@@ -316,18 +291,14 @@ function Section1() {
             <AnimatedCounter end={100} suffix="%" />
             <div className="font-inter text-white/70 text-sm mt-2">免技術門檻</div>
           </div>
-          <div className="text-center py-4 sm:py-0">
-            <AnimatedCounter end={2} />
-            <div className="font-inter text-white/70 text-sm mt-2">核心增長引擎</div>
-          </div>
         </div>
 
         <button
-          onClick={scrollToSection3}
+          onClick={scrollToServices}
           className="font-inter px-8 py-4 border-2 border-gold text-gold rounded-lg hover:bg-gold/10 transition-all duration-300 gold-box-glow animate-fade-in"
           style={{ animationDelay: '1.4s' }}
         >
-          進入實戰展示
+          看我們的服務
           <ArrowUpRight className="inline-block ml-2 w-5 h-5" />
         </button>
 
@@ -382,87 +353,13 @@ function Section2() {
   );
 }
 
-function Section3() {
-  const [activeStage, setActiveStage] = useState(0);
-
-  return (
-    <section id="section-3" className="min-h-screen w-full overflow-x-hidden geometric-bg relative py-20 px-6 lg:pl-56">
-      <Particles />
-      <div className="max-w-6xl mx-auto relative z-10">
-        <h2 className="font-playfair text-white font-bold mb-16 text-center" style={{fontSize: "clamp(1.1rem, 3.5vw, 2.2rem)"}}>
-          維訊數據引擎：全路徑商機鎖定
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-4 mb-8">
-          {stages.map((stage, index) => (
-            <button
-              key={stage.number}
-              onClick={() => setActiveStage(index)}
-              className={`gradient-card rounded-xl p-6 text-center transition-all duration-300 card-hover cursor-pointer ${
-                activeStage === index
-                  ? 'border-2 border-gold gold-box-glow'
-                  : 'border border-white/10 opacity-60 hover:opacity-100'
-              }`}
-            >
-              <div className="font-playfair text-gold text-3xl font-bold mb-2">{stage.number}</div>
-              <div className="font-inter text-white text-sm font-semibold mb-1">{stage.name}</div>
-              <div className="font-inter text-white/50 text-xs">{stage.english}</div>
-            </button>
-          ))}
-        </div>
-
-        <div className="relative">
-          {stages.map((stage, index) => (
-            <div
-              key={stage.number}
-              className={`gradient-card rounded-xl p-8 border-l-4 border-gold ${
-                activeStage === index ? 'block animate-fade-in' : 'hidden'
-              }`}
-            >
-              <div className="flex items-center mb-4">
-                <span className="font-playfair text-gold text-2xl font-bold mr-4">
-                  {stage.number}
-                </span>
-                <div>
-                  <h3 className="font-inter text-white text-lg font-semibold">
-                    {stage.name}
-                  </h3>
-                  <p className="font-inter text-gold/70 text-sm">{stage.english}</p>
-                </div>
-              </div>
-              <p className="font-inter text-white/80 leading-relaxed text-lg">
-                {stage.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Section4() {
-  return (
-    <section id="section-4" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="font-playfair text-navy font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          維訊全球商務戰情報告
-        </h2>
-        <p className="font-inter text-text-muted text-center">
-          實際交付格式與內容依訂閱方案而定
-        </p>
-      </div>
-    </section>
-  );
-}
-
 function Section5() {
   const rows = [
     {
-      label: '買家身份識別',
-      traditional: '無買家身份識別',
-      saas: '不知道如何精準觸達海外客群',
-      weshare: 'AI 買家情報蒐集',
+      label: '海外買家情報',
+      traditional: '不提供',
+      saas: '需自行操作、整理',
+      weshare: '以海關數據整理潛在買家與同業動態',
     },
     {
       label: '全球媒體矩陣',
@@ -478,7 +375,7 @@ function Section5() {
     },
     {
       label: '技術/人力需求',
-      traditional: '無目標客戶自動追蹤',
+      traditional: '需自行整理資料',
       saas: '需客戶自行操作，學習曲線陡峭',
       weshare: '零技術/數據人力需求',
     },
@@ -486,7 +383,7 @@ function Section5() {
       label: '成效報告',
       traditional: '品牌聲量難以量化轉換，缺乏歸因報告',
       saas: '數據分散難整合',
-      weshare: '每月固定戰情報告',
+      weshare: '刊登清單與結案報告',
     },
     {
       label: '國際拓展成本',
@@ -507,7 +404,33 @@ function Section5() {
           與傳統做法相比，維訊如何解決品牌國際曝光與商機轉化的痛點
         </p>
 
-        <div className="overflow-x-auto mb-8 -mx-6 px-6 lg:mx-0 lg:px-0">
+        {/* 手機版：一項一張卡片，維訊放最上面，不必往右滑 */}
+        <ul className="md:hidden space-y-4 mb-8">
+          {rows.map((row) => (
+            <li key={row.label} className="rounded-xl border border-gold/35 bg-navy-light overflow-hidden font-inter">
+              <h3 className="px-4 pt-4 text-white font-semibold">{row.label}</h3>
+              <p className="mt-3 px-4 py-3 bg-gold/15 flex items-start text-white font-semibold">
+                <CheckCircle className="w-5 h-5 mr-2.5 mt-0.5 text-gold flex-shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="text-gold">維訊：</span>
+                  {row.weshare}
+                </span>
+              </p>
+              <div className="px-4 py-3 space-y-2 text-sm text-white/70">
+                {[['傳統公關公司', row.traditional], ['SaaS 軟體經銷商', row.saas]].map(([who, text]) =>
+                  text && (
+                    <p key={who} className="flex items-start">
+                      <XCircle className="w-4 h-4 mr-3 mt-0.5 text-red-400 flex-shrink-0" aria-hidden="true" />
+                      <span>{who}：{text}</span>
+                    </p>
+                  )
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden md:block overflow-x-auto mb-8 -mx-6 px-6 lg:mx-0 lg:px-0">
           <table className="w-full min-w-[640px] border-collapse rounded-xl overflow-hidden">
             <thead>
               <tr>
@@ -570,66 +493,47 @@ function Section5() {
   );
 }
 
+const steps = [
+  { title: '告訴我們需求', detail: '要發佈什麼內容、想發到哪些國家。' },
+  { title: '收到方案和報價', detail: '3 個工作天內提供。' },
+  { title: '確認定稿後發佈', detail: '定稿經您確認才發佈，完成後交付結案報告。' },
+];
+
 function Section6() {
   return (
-    <section id="section-6" className="min-h-screen w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="font-playfair text-2xl md:text-3xl text-navy font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          階梯式情報訂閱方案規劃
+    <section id="section-6" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
+      <div className="max-w-5xl mx-auto lg:px-6">
+        <h2 className="font-playfair text-navy font-bold mb-10 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
+          怎麼合作
         </h2>
-        <p className="font-inter text-text-muted text-center mb-12">
-          依業務規模與目標市場量身規劃，由維訊團隊產製並定期交付戰情報告
-        </p>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {tiers.map((tier, i) => (
-            <div
-              key={i}
-              className={`rounded-xl p-8 transition-all duration-300 card-hover relative flex flex-col ${
-                tier.highlighted
-                  ? 'bg-navy border-2 border-gold gold-box-glow'
-                  : 'bg-white border-2 border-navy/20'
-              }`}
-            >
-              {tier.badge && (
-                <div className="absolute top-4 right-4 bg-gold text-navy text-xs font-semibold px-3 py-1 rounded-full">
-                  {tier.badge}
-                </div>
-              )}
-              <div className="mb-6">
-                <h3 className={`font-playfair text-2xl font-bold ${tier.highlighted ? 'text-gold' : 'text-navy'}`}>
-                  {tier.title}
-                </h3>
-                <p className={`font-inter text-sm ${tier.highlighted ? 'text-white/70' : 'text-text-muted'}`}>
-                  {tier.subtitle}
-                </p>
-              </div>
-              <ul className="space-y-3 mb-8 flex-1">
-                {tier.features.map((feature, j) => (
-                  <li key={j} className={`flex items-start ${tier.highlighted ? 'text-white' : 'text-text-dark'}`}>
-                    <CheckCircle className={`w-5 h-5 mr-3 flex-shrink-0 ${tier.highlighted ? 'text-gold' : 'text-navy'}`} />
-                    <span className="text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                onClick={() => document.getElementById('section-contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className={`w-full py-3 rounded-lg font-inter font-semibold transition-all duration-300 ${
-                  tier.highlighted
-                    ? 'bg-gold text-navy hover:bg-gold/90 gold-box-glow'
-                    : 'bg-navy text-white hover:bg-navy-light'
-                }`}
+        <ol className="grid md:grid-cols-3 gap-4 md:gap-6">
+          {steps.map((step, i) => (
+            <li key={step.title} className="flex md:flex-col gap-4 rounded-xl bg-white border-2 border-navy/20 p-6">
+              <span
+                aria-hidden="true"
+                className="flex-shrink-0 w-12 h-12 rounded-full bg-navy text-gold font-playfair text-xl font-bold flex items-center justify-center"
               >
-                洽詢專員規劃
-              </button>
-            </div>
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="font-inter text-navy text-lg font-semibold">{step.title}</h3>
+                <p className="mt-1 font-inter text-text-muted leading-relaxed">{step.detail}</p>
+              </div>
+            </li>
           ))}
+        </ol>
+        <div className="text-center mt-10">
+          <button
+            onClick={() => document.getElementById('section-contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="px-10 py-3 rounded-lg font-inter font-semibold bg-navy text-white hover:bg-navy-light"
+          >
+            立即諮詢
+          </button>
         </div>
       </div>
     </section>
   );
 }
-
 
 function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -748,11 +652,10 @@ function ContactSection() {
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                 className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors bg-white"
               >
-                <option value="">請選擇方案</option>
-                <option value="tier1">基礎版 — 全球媒體聲量方案</option>
-                <option value="tier2">進階版 — 定向情報服務</option>
-                <option value="tier4">旗艦版 — 國際擴張全方位夥伴</option>
-                <option value="custom">客製化需求</option>
+                <option value="">請選擇服務</option>
+                <option value="新聞稿發佈">新聞稿發佈</option>
+                <option value="買家情報">買家情報</option>
+                <option value="其他">其他</option>
               </select>
             </div>
             <div>
@@ -839,7 +742,7 @@ export function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  // 支援從其他頁面（如 /pricing、/faq）點擊「立即諮詢」後，帶著 #section-contact 錨點導回首頁時，自動捲動到該區塊
+  // 支援從其他頁面（如 /faq）點擊「立即諮詢」後，帶著 #section-contact 錨點導回首頁時，自動捲動到該區塊
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace('#', '');
@@ -859,13 +762,11 @@ export function HomePage() {
       <main className="w-full pt-14 lg:pt-0">
         <Section1 />
         <SectionDivider />
+        <ServicesSection />
+        <SectionDivider />
         <Section2 />
         <SectionDivider />
         <Section5 />
-        <SectionDivider />
-        <Section3 />
-        <SectionDivider />
-        <Section4 />
         <SectionDivider />
         <Section6 />
         <SectionDivider />
@@ -884,7 +785,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/pricing" element={<Navigate to="/" replace />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/en" element={<English />} />
       </Routes>

@@ -4,7 +4,6 @@
 // 避免每個路由檔案都要各自跑一次 `vite build --ssr`
 
 export { HomePage } from './App';
-export { default as Pricing } from './pages/Pricing';
 export { default as FAQ } from './pages/FAQ';
 export { faqs } from './data/faqs';
 export { default as English } from './pages/English';
