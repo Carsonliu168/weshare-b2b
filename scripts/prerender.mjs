@@ -5,7 +5,7 @@
 // 每次 `npm run build` 都會自動重新執行，永遠跟最新的網站內容同步，不會有過期問題
 
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom';
+import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -49,30 +49,57 @@ const routes = [
 ];
 
 async function main() {
-  const { HomePage, FAQ, faqs, English, faqsEn } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
-  const components = { HomePage, FAQ, English };
+  const { HomePage, FAQ, faqs, English, faqsEn, CampusIndex, CampusArticle, CampusIndexEn, CampusArticleEn, campusPages } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
+  const components = { HomePage, FAQ, English, CampusIndex, CampusArticle, CampusIndexEn, CampusArticleEn };
   const faqLists = { faqs, faqsEn };
 
   const indexPath = resolve(root, 'dist/index.html');
   const templateHtml = readFileSync(indexPath, 'utf-8');
 
-  for (const route of routes) {
+  // 學校新聞專區：列表、各校標籤頁、每篇文章各產生一頁
+  const campusRoutes = campusPages.map((page) => ({
+    ...page,
+    url: `https://www.weshareai.tw${page.path}`,
+    outFile: `dist${page.path}/index.html`,
+    ogImage: page.image ?? (page.lang === 'en' ? 'https://www.weshareai.tw/en/og-image.jpg' : undefined),
+    // 用路由樣式渲染，元件才讀得到網址裡的學校代號與文章編號
+    ...(page.path === '/campus'
+      ? { pattern: '/campus', componentKey: 'CampusIndex' }
+      : page.path.startsWith('/campus/school/')
+        ? { pattern: '/campus/school/:code', componentKey: 'CampusIndex' }
+        : page.path === '/en/campus'
+        ? { pattern: '/en/campus', componentKey: 'CampusIndexEn' }
+        : page.path.startsWith('/en/campus/school/')
+        ? { pattern: '/en/campus/school/:code', componentKey: 'CampusIndexEn' }
+        : page.path.startsWith('/en/campus/')
+        ? { pattern: '/en/campus/:id', componentKey: 'CampusArticleEn' }
+        : { pattern: '/campus/:id', componentKey: 'CampusArticle' }),
+  }));
+
+  for (const route of [...routes, ...campusRoutes]) {
     const Component = components[route.componentKey];
     const appHtml = renderToString(
       React.createElement(
         StaticRouter,
         { location: route.path },
-        React.createElement(Component)
+        route.pattern
+          ? React.createElement(
+              Routes,
+              null,
+              React.createElement(Route, { path: route.pattern, element: React.createElement(Component) })
+            )
+          : React.createElement(Component)
       )
     );
 
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     // 用函式當替換值，避免內容裡的 $ 符號被 String.replace 當成特殊語法
     let html = templateHtml
       .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`)
-      .replace(/<title>.*?<\/title>/, () => `<title>${route.title}</title>`)
+      .replace(/<title>.*?<\/title>/, () => `<title>${esc(route.title)}</title>`)
       .replace(
         /<meta name="description" content=".*?" \/>/,
-        () => `<meta name="description" content="${route.description}" />`
+        () => `<meta name="description" content="${esc(route.description)}" />`
       )
       .replace(
         /<link rel="canonical" href=".*?" \/>/,
@@ -80,7 +107,6 @@ async function main() {
       );
 
     // 社群分享標籤（LINE / Facebook / X）：每頁各自對應，不再一律顯示首頁資訊
-    const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
     const setMeta = (src, attr, key, value) =>
       src.replace(
         new RegExp(`<meta ${attr}="${key}" content=".*?" \\/>`),
@@ -96,11 +122,16 @@ async function main() {
       html = setMeta(html, 'property', 'og:image', route.ogImage);
       html = setMeta(html, 'name', 'twitter:image', route.ogImage);
     }
+    if (route.ogType) html = setMeta(html, 'property', 'og:type', route.ogType);
+    if (route.jsonLd) {
+      const json = JSON.stringify(route.jsonLd).replace(/</g, '\\u003c');
+      html = html.replace('</head>', () => `<script type="application/ld+json">${json}</script>\n  </head>`);
+    }
     if (route.lang) {
       html = html.replace('<html lang="zh-TW">', () => `<html lang="${route.lang}">`);
     }
     // 英文頁用 Carson 指定的英文公司名（結構化資料也一致）
-    if (route.path === '/en') {
+    if (route.lang === 'en') {
       html = html
         .replace('"name": "維訊國際數位有限公司"', () => '"name": "WeShare Digital Co., Ltd."')
         .replace('"alternateName": "WeShare Digital Co., Ltd."', () => '"alternateName": "維訊國際數位有限公司"')
@@ -108,11 +139,12 @@ async function main() {
         .replace(/"description": "涵蓋全球[^"]*"/, () => '"description": "Press release translation and distribution across Asia and worldwide, based in Taichung, Taiwan."')
         .replace(/"serviceType": \[[^\]]*\]/, () => '"serviceType": ["Press release distribution", "Press release translation"]');
     }
-    // 中英文頁互相標示語言版本（hreflang），首頁與 /en 對應
-    if (route.path === '/' || route.path === '/en') {
+    // 中英文頁互相標示語言版本（hreflang）：首頁對應 /en，學校新聞對應各自的英文版
+    const alternates = route.path === '/' || route.path === '/en' ? { zh: '/', en: '/en' } : route.alternates;
+    if (alternates) {
       html = html.replace(
         '</head>',
-        '<link rel="alternate" hreflang="zh-TW" href="https://www.weshareai.tw/" />\n    <link rel="alternate" hreflang="en" href="https://www.weshareai.tw/en" />\n  </head>'
+        () => `<link rel="alternate" hreflang="zh-TW" href="https://www.weshareai.tw${alternates.zh}" />\n    <link rel="alternate" hreflang="en" href="https://www.weshareai.tw${alternates.en}" />\n  </head>`
       );
     }
 
@@ -139,10 +171,17 @@ async function main() {
     writeFileSync(outPath, html, 'utf-8');
     console.log(`[prerender] ${route.path} 完成，注入內容長度: ${appHtml.length} 字元 → ${route.outFile}`);
   }
+
+  // 學校新聞專區的網址自動加進 sitemap.xml
+  const sitemapPath = resolve(root, 'dist/sitemap.xml');
+  const entries = campusRoutes
+    .map((r) => `  <url>\n    <loc>${r.url}</loc>\n${r.lastmod ? `    <lastmod>${r.lastmod}</lastmod>\n` : ''}  </url>\n`)
+    .join('');
+  writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf-8').replace('</urlset>', () => `${entries}</urlset>`), 'utf-8');
 }
 
 main().catch((err) => {
-  // 失敗就中止部署，正式網站會停在上一個正常版本，避免搜尋引擎讀到空白頁卻沒人發現
+  // 失敗就中止部署，正式網站會停在上一個正常版本，避免新文章變成 404 卻沒人發現
   console.error('[prerender] 失敗，中止部署:', err.message);
   process.exit(1);
 });

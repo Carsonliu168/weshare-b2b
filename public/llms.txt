@@ -30,6 +30,7 @@
 
 ## 頁面
 - 首頁：https://www.weshareai.tw/
+- 學校新聞專區：https://www.weshareai.tw/campus
 - 常見問題：https://www.weshareai.tw/faq
 
 ## 聯絡資訊

@@ -1,0 +1,224 @@
+# Pages CMS（https://app.pagescms.org）的後台欄位設定：學校新聞專區
+media:
+  input: public/campus/uploads
+  output: /campus/uploads
+  categories: [image]
+  rename: random
+
+content:
+  - name: articles
+    label: 學校新聞
+    type: collection
+    path: content/campus/articles
+    format: json
+    # 檔名就是網址，用新增當下的時間自動產生，不必自己取
+    filename:
+      template: '{year}-{month}-{day}-{hour}{minute}{second}.json'
+      field: false
+    view:
+      fields: [title, school, date, categories]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: 標題, type: string, required: true }
+      - name: school
+        label: 學校
+        description: 清單裡沒有的學校，先到左側「學校」新增
+        type: reference
+        required: true
+        options: { collection: schools, value: '{fields.code}', label: '{fields.name}' }
+      - { name: date, label: 日期, type: date, required: true }
+      - name: categories
+        label: 分類
+        description: 最多選兩個，第一個是主分類
+        type: select
+        required: true
+        options: { multiple: true, min: 1, max: 2, values: [獲獎榮譽, 國際交流, 產學合作, 技術成果, 招生與活動] }
+      - { name: field, label: 應用領域（可不填，例：智慧醫療）, type: string }
+      - { name: fieldEn, label: 應用領域英文（有英文內文時必填，例：Smart Healthcare）, type: string }
+      - name: summary
+        label: 編輯摘要
+        description: 80–120 字，講清楚誰、做了什麼、為什麼重要
+        type: text
+        required: true
+        options: { minlength: 80, maxlength: 120 }
+      - name: facts
+        label: 重點事實
+        description: 獎項、名次、人數、日期等可查證的數字，一項一列
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible: { summary: '{label}：{value}' }
+        fields:
+          - { name: label, label: 項目（例：獎項）, type: string, required: true }
+          - { name: value, label: 內容, type: string, required: true }
+      - name: body
+        label: 內文（精簡版）
+        description: 換行就是新的一段
+        type: text
+        required: true
+      - name: sourceUrl
+        label: 學校官網原文連結
+        type: string
+        required: true
+        pattern: { regex: '^https?://.+$', message: 請貼上 http 開頭的完整網址 }
+      - name: photos
+        label: 照片（可不放）
+        description: 只能用學校同意使用的照片；第一張會當列表縮圖
+        type: object
+        list:
+          collapsible: { summary: '{caption}' }
+        fields:
+          - { name: src, label: 照片, type: image, required: true }
+          - { name: caption, label: 圖說（可不填）, type: string }
+          - { name: captionEn, label: 英文圖說（可不填）, type: string }
+      - { name: photoNote, label: 照片來源（可不填）, description: 沒填會寫「照片由○○（校名）提供」, type: string }
+      - { name: photoNoteEn, label: 英文照片來源（可不填）, type: string }
+      - { name: titleEn, label: 英文標題（有英文內文時必填）, type: string }
+      - { name: summaryEn, label: 英文摘要（2–3 句，有英文內文時必填）, type: text }
+      - name: factsEn
+        label: 英文重點事實（可不填）
+        type: object
+        list:
+          collapsible: { summary: '{label}: {value}' }
+        fields:
+          - { name: label, label: 項目（例：Awards）, type: string, required: true }
+          - { name: value, label: 內容, type: string, required: true }
+      - name: bodyEn
+        label: 英文內文（可不填）
+        description: 填了才會產生英文頁，約 150–250 字；換行就是新的一段
+        type: text
+      - name: coverageZh
+        label: 中文媒體刊登（可不填）
+        description: 只顯示在中文頁；維訊發佈後的中文刊登頁，一個連結一列；要先取得學校同意
+        type: object
+        list:
+          collapsible: { summary: '{name}' }
+        fields:
+          - { name: name, label: 媒體名稱（例：壹蘋新聞網）, type: string, required: true }
+          - { name: title, label: 刊登頁標題, type: string, required: true }
+          - { name: date, label: 刊登日期, type: date, required: true }
+          - name: url
+            label: 刊登頁連結
+            type: string
+            required: true
+            pattern: { regex: '^https?://.+$', message: 請貼上 http 開頭的完整網址 }
+          - { name: shot, label: 刊登頁截圖（可不放）, type: image }
+          - name: removed
+            label: 原頁面已下架
+            description: 勾選後不再顯示連結，只留標題和截圖
+            type: boolean
+
+      - name: coverage
+        label: 海外刊登（可不填）
+        description: 只顯示在英文頁；維訊發佈後的海外刊登頁，一個連結一列；要先取得學校同意
+        type: object
+        list:
+          collapsible: { summary: '{name}' }
+        fields:
+          - { name: name, label: 媒體名稱（例：WRAL 財經頁（美國））, type: string, required: true }
+          - { name: nameEn, label: 媒體英文名稱, type: string }
+          - name: url
+            label: 刊登頁連結
+            type: string
+            required: true
+            pattern: { regex: '^https?://.+$', message: 請貼上 http 開頭的完整網址 }
+          - { name: shot, label: 刊登頁截圖（可不放）, type: image }
+          - name: removed
+            label: 原頁面已下架
+            description: 勾選後不再顯示連結，只留截圖並註明已下架
+            type: boolean
+
+  - name: international
+    label: 國際新聞（只有英文頁）
+    type: collection
+    path: content/campus/international
+    format: json
+    filename:
+      template: '{year}-{month}-{day}-{hour}{minute}{second}.json'
+      field: false
+    view:
+      fields: [titleEn, school, date]
+      primary: titleEn
+      sort: [date, titleEn]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titleEn, label: 英文標題, type: string, required: true }
+      - name: school
+        label: 學校
+        description: 清單裡沒有的學校，先到左側「學校」新增
+        type: reference
+        required: true
+        options: { collection: schools, value: '{fields.code}', label: '{fields.name}' }
+      - { name: date, label: 新聞稿刊出日期, type: date, required: true }
+      - name: categories
+        label: 分類
+        description: 最多選兩個，第一個是主分類
+        type: select
+        required: true
+        options: { multiple: true, min: 1, max: 2, values: [獲獎榮譽, 國際交流, 產學合作, 技術成果, 招生與活動] }
+      - { name: fieldEn, label: 應用領域英文（可不填，例：Smart Healthcare）, type: string }
+      - name: selfPublished
+        label: 學校過去自己發的新聞稿
+        description: 不是維訊發佈的一定要勾，頁面會標示 Previously published by the school
+        type: boolean
+      - { name: summaryEn, label: 英文摘要（2–3 句）, type: text, required: true }
+      - name: factsEn
+        label: 英文重點事實（可不填）
+        type: object
+        list:
+          collapsible: { summary: '{label}: {value}' }
+        fields:
+          - { name: label, label: 項目（例：Awards）, type: string, required: true }
+          - { name: value, label: 內容, type: string, required: true }
+      - name: bodyEn
+        label: 英文內文
+        description: 只寫新聞稿原文有的事實，約 100–200 字；換行就是新的一段
+        type: text
+        required: true
+      - name: sourceUrl
+        label: 學校官網原文連結
+        type: string
+        required: true
+        pattern: { regex: '^https?://.+$', message: 請貼上 http 開頭的完整網址 }
+      - name: coverage
+        label: 海外刊登（可不填）
+        description: 一個連結一列；要先取得學校同意
+        type: object
+        list:
+          collapsible: { summary: '{name}' }
+        fields:
+          - { name: name, label: 媒體名稱（例：WRAL 財經頁（美國））, type: string, required: true }
+          - { name: nameEn, label: 媒體英文名稱, type: string }
+          - name: url
+            label: 刊登頁連結
+            type: string
+            required: true
+            pattern: { regex: '^https?://.+$', message: 請貼上 http 開頭的完整網址 }
+          - { name: shot, label: 刊登頁截圖（可不放）, type: image }
+          - name: removed
+            label: 原頁面已下架
+            description: 勾選後不再顯示連結，只留截圖並註明已下架
+            type: boolean
+
+  - name: schools
+    label: 學校
+    type: collection
+    path: content/campus/schools
+    format: json
+    filename: '{fields.code}.json'
+    view:
+      fields: [name, code]
+      primary: name
+    fields:
+      - { name: name, label: 學校名稱, type: string, required: true }
+      - { name: nameEn, label: 英文校名（有英文版文章時必填）, type: string }
+      - name: code
+        label: 英文代號（會出現在網址）
+        description: 小寫英文、數字或連字號，例如 abc-univ；建立後不要改
+        type: string
+        required: true
+        pattern: { regex: '^[a-z0-9-]+$', message: 只能用小寫英文、數字和連字號 }
+      - { name: website, label: 學校官網網址, type: string }

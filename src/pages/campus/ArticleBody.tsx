@@ -1,0 +1,35 @@
+interface Props {
+  paragraphs: string[];
+  photos: { src: string; caption?: string }[];
+  note: string;
+  captionClass: string;
+  noteClass: string;
+}
+
+// 內文與照片：第一張放最前面，之後每兩段放一張，段落不夠時其餘照片接在文末
+export default function ArticleBody({ paragraphs, photos, note, captionClass, noteClass }: Props) {
+  const slot = (i: number) => Math.min(i * 2, paragraphs.length);
+  const photosAt = (n: number) =>
+    photos
+      .filter((_, i) => slot(i) === n)
+      .map((p) => (
+        <figure key={p.src} className="py-1">
+          <img src={p.src} alt={p.caption ?? ''} className="w-full rounded-xl" />
+          <figcaption className={`mt-2 text-xs md:text-sm leading-relaxed ${noteClass}`}>
+            {p.caption && <span className={`block ${captionClass}`}>{p.caption}</span>}
+            {note}
+          </figcaption>
+        </figure>
+      ));
+  return (
+    <>
+      {photosAt(0)}
+      {paragraphs.map((text, i) => (
+        <div key={i} className="space-y-4">
+          <p>{text}</p>
+          {photosAt(i + 1)}
+        </div>
+      ))}
+    </>
+  );
+}

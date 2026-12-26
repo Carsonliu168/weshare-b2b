@@ -8,6 +8,11 @@ import TopNav from './components/TopNav';
 import { submitInquiry } from './lib/submitInquiry';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
+import CampusIndex from './pages/campus/CampusIndex';
+import CampusArticle from './pages/campus/CampusArticle';
+import { CampusArticleEn, CampusIndexEn } from './pages/campus/CampusEn';
+import HomeCampusSection from './pages/campus/HomeCampusSection';
+import { articles as campusArticles } from './data/campus';
 import { CheckCircle } from 'lucide-react';
 
 const mediaLogos = [
@@ -289,6 +294,7 @@ export function HomePage() {
         <ServicesSection />
         <Section2 />
         <Section6 />
+        {campusArticles.length >= 3 && <HomeCampusSection />}
         <Section id="section-faq" title="常見問題" tinted>
           <FaqList />
         </Section>
@@ -307,6 +313,12 @@ function App() {
         <Route path="/pricing" element={<Navigate to="/" replace />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/en" element={<English />} />
+        <Route path="/campus" element={<CampusIndex />} />
+        <Route path="/campus/school/:code" element={<CampusIndex key="school" />} />
+        <Route path="/campus/:id" element={<CampusArticle />} />
+        <Route path="/en/campus" element={<CampusIndexEn />} />
+        <Route path="/en/campus/school/:code" element={<CampusIndexEn key="school" />} />
+        <Route path="/en/campus/:id" element={<CampusArticleEn />} />
       </Routes>
     </BrowserRouter>
   );

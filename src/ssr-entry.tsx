@@ -8,3 +8,7 @@ export { default as FAQ } from './pages/FAQ';
 export { faqs } from './data/faqs';
 export { default as English } from './pages/English';
 export { faqsEn } from './data/faqsEn';
+export { default as CampusIndex } from './pages/campus/CampusIndex';
+export { default as CampusArticle } from './pages/campus/CampusArticle';
+export { CampusArticleEn, CampusIndexEn } from './pages/campus/CampusEn';
+export { campusPages } from './data/campusSeo';

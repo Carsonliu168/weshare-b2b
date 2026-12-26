@@ -6,6 +6,7 @@ const links = [
   { to: '/#section-services', label: '我們的服務' },
   { to: '/#section-2', label: '媒體實績' },
   { to: '/#section-6', label: '合作流程' },
+  { to: '/campus', label: '學校新聞' },
   { to: '/#section-faq', label: '常見問題' },
   { to: '/en', label: 'EN' },
 ];
