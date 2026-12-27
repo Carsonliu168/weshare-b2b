@@ -1,22 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, Link, useLocation } from 'react-router-dom';
-import TopNav from './components/TopNav';
+import FaqList from './components/FaqList';
+import Section from './components/Section';
 import ServicesSection from './components/ServicesSection';
+import TopNav from './components/TopNav';
 import { submitInquiry } from './lib/submitInquiry';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
-import { ArrowUpRight, CheckCircle } from 'lucide-react';
-
-const navItems = [
-  { id: 'section-1', label: '執行總覽' },
-  { id: 'section-services', label: '我們的服務' },
-  { id: 'section-2', label: '媒體實績' },
-  { id: 'section-6', label: '合作流程' },
-  { id: 'section-faq', label: '常見問題' },
-  { id: 'section-contact', label: '立即諮詢' },
-];
-
-import { faqs } from './data/faqs';
+import { CheckCircle } from 'lucide-react';
 
 const mediaLogos = [
   { name: 'AP', zh: '美聯社', file: 'ap.png' },
@@ -29,312 +20,80 @@ const mediaLogos = [
   { name: 'Sankei News', zh: '產經新聞', file: 'sankei.png' },
 ];
 
-function MediaLogoMarquee() {
-  const logos = [...mediaLogos, ...mediaLogos];
-  return (
-    <div className="mt-4 overflow-hidden bg-white rounded-xl border border-gray-100 shadow-sm py-4">
-      <div className="marquee-track flex items-start gap-10 w-max">
-        {logos.map((logo, i) => (
-          <div key={`${logo.name}-${i}`} className="flex flex-col items-center flex-shrink-0">
-            <img
-              src={`/logos/${logo.file}`}
-              alt={logo.name}
-              title={logo.name}
-              className="h-6 md:h-8 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
-            />
-            <span className="mt-1.5 font-inter text-[10px] md:text-xs text-text-muted/70 whitespace-nowrap">
-              {logo.zh}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+const facts = [
+  { value: '120+', label: '涵蓋全球國家（五大洲）' },
+  { value: '100%', label: '全程專人代辦' },
+];
 
-function AnimatedCounter({ end, suffix = '', duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
-  const [count, setCount] = useState(end);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          setCount(0);
-          let startTime: number;
-          const animate = (currentTime: number) => {
-            if (!startTime) startTime = currentTime;
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            setCount(Math.floor(progress * end));
-            if (progress < 1) {
-              requestAnimationFrame(animate);
-            } else {
-              setCount(end);
-            }
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, [end, duration, hasAnimated]);
-
-  return (
-    <div ref={ref} className="counter-animate">
-      <span className="font-playfair text-4xl md:text-5xl font-bold text-gold">
-        {count.toLocaleString()}{suffix}
-      </span>
-    </div>
-  );
-}
-
-function Sidebar({ activeSection }: { activeSection: string }) {
-  const scrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  return (
-    <nav className="fixed left-0 top-0 h-screen w-56 bg-navy border-r border-gold/40 z-50 hidden lg:flex flex-col">
-      <div className="p-6 border-b border-gold/20">
-        <div className="font-playfair text-gold text-lg font-semibold">維訊國際數位</div>
-      </div>
-      <div className="flex-1 min-h-0 overflow-y-auto hide-scrollbar py-8 px-4 space-y-2">
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => scrollTo(item.id)}
-            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-300 ${
-              activeSection === item.id
-                ? 'bg-gold/20 text-gold border-l-2 border-gold gold-glow'
-                : 'text-white/70 hover:text-gold hover:bg-white/5'
-            }`}
-          >
-            <span className="font-inter text-sm">{item.label}</span>
-          </button>
-        ))}
-        <div className="pt-3 mt-3 border-t border-gold/20 space-y-2">
-          <Link
-            to="/faq"
-            className="block px-4 py-3 rounded-lg font-inter text-sm text-white/70 hover:text-gold hover:bg-white/5 transition-all duration-300"
-          >
-            完整常見問題 →
-          </Link>
-        </div>
-      </div>
-      <div className="p-4 border-t border-gold/20">
-        <div className="text-white/50 text-xs text-center">© 2026 維訊國際數位</div>
-      </div>
-    </nav>
-  );
-}
-
-function SectionDivider() {
-  return <div className="section-divider w-full" />;
-}
-
-function Particles() {
-  return (
-    <div className="diagonal-lines">
-      {[...Array(6)].map((_, i) => (
-        <div
-          key={i}
-          className="diagonal-line"
-          style={{
-            top: `${i * 20}%`,
-            left: '-50%',
-            animationDelay: `${i * 2}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+const audiences = ['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '觀光推廣', '科技新創'];
 
 function Section1() {
-  const [lineExpanded, setLineExpanded] = useState(false);
-  const brandRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setLineExpanded(true);
-  }, []);
-
-  // 品牌區塊自動縮放：LINE 等 App 內建瀏覽器會依使用者字體設定只放大「文字」（不受 text-size-adjust 影響），
-  // 但文字外框（6em）和 logo 不會跟著變大，於是文字溢出被切掉。
-  // 作法：1) 量出文字實際被放大的倍數，把文字框加寬到能裝下文字；2) 整塊若比畫面寬，等比例縮小字級。
-  useEffect(() => {
-    const el = brandRef.current;
-    if (!el) return;
-    const textBox = el.querySelector('[data-brand-text]') as HTMLElement | null;
-    const baseSize = (k: number) => `calc(clamp(1.8rem, calc((100vw - 60px) / 9.2), 4rem) * ${k})`;
-    const availWidth = () => {
-      // 外層 section 是 items-center（寬度隨內容撐開），所以可用寬度用 section 扣掉左右 padding 來算
-      const sec = el.closest('section') as HTMLElement | null;
-      if (!sec) return el.getBoundingClientRect().width;
-      const cs = getComputedStyle(sec);
-      return sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    };
-    const fit = () => {
-      let k = 1;
-      el.style.fontSize = baseSize(k);
-      if (textBox) {
-        textBox.style.width = '6em';
-        const boost = textBox.scrollWidth / Math.max(textBox.clientWidth, 1);
-        if (boost > 1.01) textBox.style.width = `${(6 * boost).toFixed(3)}em`;
-      }
-      for (let i = 0; i < 3; i++) {
-        const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-        const kids = Array.from(el.children) as HTMLElement[];
-        const need = kids.reduce((sum, c) => sum + Math.max(c.getBoundingClientRect().width, c.scrollWidth), 0) + gap * Math.max(kids.length - 1, 0);
-        const avail = availWidth();
-        if (need <= avail + 1) break;
-        k *= (avail / need) * 0.98;
-        el.style.fontSize = baseSize(k);
-      }
-    };
-    fit();
-    window.addEventListener('resize', fit);
-    document.fonts?.ready.then(fit);
-    return () => window.removeEventListener('resize', fit);
-  }, []);
-
-  const scrollToServices = () => {
-    const element = document.getElementById('section-services');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section
-      id="section-1"
-      className="min-h-screen w-full overflow-x-hidden geometric-bg relative flex flex-col items-center justify-center py-20 px-6 lg:pl-56"
-    >
-      <Particles />
-      <div className="hero-glow relative z-10 max-w-4xl mx-auto text-center">
-        {/* 品牌鎖定組合：圖案 logo 在左，右側兩行（中文名／副標）寬度對齊；中文名為 6 個字 = 6em */}
-        <div
-          ref={brandRef}
-          className="flex items-center justify-center gap-3 md:gap-6 mb-8 animate-fade-in"
-          style={{ fontSize: 'clamp(1.8rem, calc((100vw - 60px) / 9.2), 4rem)', animationDelay: '0.3s' }}
-        >
-          {/* 純圖案 logo（無文字、透明背景） */}
-          <img
-            src="/logo-icon.png"
-            alt="維訊國際數位 標誌"
-            className="shrink-0 object-contain"
-            style={{ height: '1.9em', width: '1.9em' }}
-          />
-          <div data-brand-text className="text-left" style={{ width: '6em', lineHeight: 1.1 }}>
-            <h1 className="font-playfair text-white font-bold break-keep" style={{ fontSize: '1em' }}>
-              維訊國際數位
-              <span
-                className="block font-inter font-normal whitespace-nowrap"
-                style={{
-                  fontSize: '0.42em',
-                  marginTop: '0.25em',
-                  color: '#cfe4ff',
-                  textAlign: 'justify',
-                  textAlignLast: 'justify',
-                  textJustify: 'inter-character',
-                }}
-              >
-                國際新聞稿發佈與海外買家情報
-              </span>
-            </h1>
-          </div>
+    <section id="section-1" className="relative w-full overflow-hidden bg-white border-b border-navy/10">
+      <img
+        src="/en/hero-map.jpg"
+        alt=""
+        className="hidden lg:block absolute inset-y-0 right-0 h-full w-[62%] object-cover object-right"
+      />
+      <div className="relative px-5 md:px-8 py-10 md:py-16">
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-sm md:text-[15px] text-text-muted">維訊國際數位｜國際新聞稿發佈與海外買家情報</h1>
+          <h2 className="mt-3 text-[clamp(1.25rem,6.4vw,1.5625rem)] md:text-4xl font-semibold text-navy leading-snug md:leading-snug">
+            <span className="block">全球媒體聲量 × AI 數據智能</span>
+            <span className="block">= 可量化的商機與影響力</span>
+          </h2>
+          <p className="mt-4 max-w-lg text-base text-text-dark leading-relaxed">
+            協助企業、政府機關與各類品牌，把消息送上海外媒體，拓展海外市場。
+          </p>
+          <p className="mt-2 max-w-lg text-sm text-text-muted leading-relaxed">{audiences.join('、')}</p>
+          <dl className="mt-7 flex gap-5 sm:gap-8 md:gap-12">
+            {facts.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse border-l-2 border-gold pl-3">
+                <dt className="text-[13px] text-text-muted">{label}</dt>
+                <dd className="text-xl md:text-2xl font-semibold text-navy">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <h2 className="font-playfair text-2xl md:text-3xl text-gold mb-8 animate-fade-in gold-glow" style={{ animationDelay: '0.6s' }}>
-          全球媒體聲量 × AI 數據智能 = 可量化的商機與影響力
-        </h2>
-
-        <div className="flex justify-center mb-8 animate-fade-in" style={{ animationDelay: '0.8s' }}>
-          <div
-            className="h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent transition-all duration-1000"
-            style={{ width: lineExpanded ? '200px' : '0px' }}
-          />
-        </div>
-
-        <p className="font-inter text-white/75 text-lg md:text-xl max-w-2xl mx-auto mb-6 animate-fade-in leading-relaxed" style={{ animationDelay: '1s' }}>
-          協助企業、政府機關與各類品牌，把消息送上海外媒體，拓展海外市場。
-        </p>
-        <div className="flex flex-wrap justify-center gap-2 mb-12 animate-fade-in" style={{ animationDelay: '1.1s' }}>
-          {['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '觀光推廣', '科技新創'].map((tag) => (
-            <span key={tag} className="font-inter text-xs text-gold/80 border border-gold/30 rounded-full px-3 py-1">
-              #{tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-12 animate-fade-in" style={{ animationDelay: '1.2s' }}>
-          <div className="text-center py-4 sm:py-0">
-            <AnimatedCounter end={120} suffix="+" />
-            <div className="font-inter text-white/70 text-sm mt-2">涵蓋全球國家（五大洲）</div>
-          </div>
-          <div className="text-center py-4 sm:py-0">
-            <AnimatedCounter end={100} suffix="%" />
-            <div className="font-inter text-white/70 text-sm mt-2">全程專人代辦</div>
-          </div>
-        </div>
-
-        <button
-          onClick={scrollToServices}
-          className="font-inter px-8 py-4 border-2 border-gold text-gold rounded-lg hover:bg-gold/10 transition-all duration-300 gold-box-glow animate-fade-in"
-          style={{ animationDelay: '1.4s' }}
-        >
-          看我們的服務
-          <ArrowUpRight className="inline-block ml-2 w-5 h-5" />
-        </button>
-
       </div>
     </section>
   );
 }
+
+const pressShots = [
+  { name: 'AP News', zh: '美聯社', src: '/press-ap.jpg' },
+  { name: 'Reuters', zh: '路透社', src: '/press-reuters.jpg' },
+];
 
 function Section2() {
   return (
-    <section id="section-2" className="w-full overflow-x-hidden bg-navy py-20 px-6 lg:pl-56">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="font-playfair text-white font-bold mb-3 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          媒體刊登實績
-        </h2>
-        <p className="font-inter text-white/75 text-center mb-10">維訊發佈的新聞稿，刊登在 AP News、Reuters 新聞稿專區的實例</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-xl overflow-hidden border-2 border-gold/35">
-            <div className="bg-navy-light px-4 py-2 flex items-center gap-2">
-              <span className="font-inter text-white font-bold text-sm">AP</span>
-              <span className="font-inter text-white/90 text-xs">Associated Press · AP News</span>
-            </div>
-            <div className="h-64 md:h-72 overflow-hidden">
-              <img src="/press-ap.jpg" alt="AP News 刊登截圖" className="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-          <div className="rounded-xl overflow-hidden border-2 border-gold/35">
-            <div className="bg-[#FF8000] px-4 py-2 flex items-center gap-2">
-              <span className="font-inter text-white font-bold text-sm">Reuters</span>
-              <span className="font-inter text-white/90 text-xs">路透社 · 全球最大通訊社</span>
-            </div>
-            <div className="h-64 md:h-72 overflow-hidden">
-              <img src="/press-reuters.jpg" alt="Reuters 刊登截圖" className="w-full h-full object-cover object-top" />
-            </div>
-          </div>
-        </div>
-
-        <p className="mt-12 font-inter text-white/75 text-center text-sm">可依市場選擇的媒體</p>
-        <MediaLogoMarquee />
+    <Section
+      id="section-2"
+      title="媒體刊登實績"
+      intro="維訊發佈的新聞稿，刊登在 AP News、Reuters 新聞稿專區的實例"
+      tinted
+    >
+      <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
+        {pressShots.map(({ name, zh, src }) => (
+          <figure key={name} className="border border-navy/15 rounded-md overflow-hidden bg-white">
+            <img src={src} alt={`${name} 刊登截圖`} className="w-full h-44 md:h-64 object-cover object-top" />
+            <figcaption className="px-4 py-2.5 border-t border-navy/15 text-sm text-text-muted">
+              <span className="font-semibold text-navy">{name}</span> {zh}
+            </figcaption>
+          </figure>
+        ))}
       </div>
-    </section>
+
+      <h3 className="mt-8 text-[15px] font-semibold text-navy">可依市場選擇的媒體</h3>
+      <ul className="mt-3 grid grid-cols-4 lg:grid-cols-8 gap-x-3 gap-y-5 bg-white border border-navy/15 rounded-md px-3 py-5">
+        {mediaLogos.map((logo) => (
+          <li key={logo.name} className="flex flex-col items-center gap-1.5">
+            <img src={`/logos/${logo.file}`} alt={logo.name} className="h-5 md:h-6 max-w-full object-contain" />
+            <span className="text-xs text-text-muted whitespace-nowrap">{logo.zh}</span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -346,78 +105,28 @@ const steps = [
 
 function Section6() {
   return (
-    <section id="section-6" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
-      <div className="max-w-5xl mx-auto lg:px-6">
-        <h2 className="font-playfair text-navy font-bold mb-10 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          怎麼合作
-        </h2>
-        <ol className="grid md:grid-cols-3 gap-4 md:gap-6">
-          {steps.map((step, i) => (
-            <li key={step.title} className="flex md:flex-col gap-4 rounded-xl bg-white border-2 border-navy/20 p-6">
-              <span
-                aria-hidden="true"
-                className="flex-shrink-0 w-12 h-12 rounded-full bg-navy text-gold font-playfair text-xl font-bold flex items-center justify-center"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="font-inter text-navy text-lg font-semibold">{step.title}</h3>
-                <p className="mt-1 font-inter text-text-muted leading-relaxed">{step.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className="text-center mt-10">
-          <button
-            onClick={() => document.getElementById('section-contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="px-10 py-3 rounded-lg font-inter font-semibold bg-navy text-white hover:bg-navy-light"
-          >
-            立即諮詢
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  return (
-    <section id="section-faq" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
-      <div className="max-w-3xl mx-auto">
-        <h2 className="font-playfair text-navy font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          常見問題
-        </h2>
-        <p className="font-inter text-text-muted text-center mb-12">關於維訊服務的常見疑問</p>
-        <div className="space-y-4">
-          {faqs.map((faq, i) => (
-            <div key={i} className="border border-navy/20 rounded-xl overflow-hidden">
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full px-6 py-4 text-left flex items-center justify-between bg-white hover:bg-navy/5 transition-colors"
-              >
-                <span className="font-inter font-semibold text-navy pr-4">{faq.q}</span>
-                <span className="text-gold font-bold text-xl flex-shrink-0">{openIndex === i ? '−' : '+'}</span>
-              </button>
-              <div
-                className={`grid transition-all duration-300 ease-in-out ${
-                  openIndex === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-6 py-4 bg-navy/5 border-t border-navy/10">
-                    <p className="font-inter text-text-muted leading-relaxed">{faq.a}</p>
-                  </div>
-                </div>
-              </div>
+    <Section id="section-6" title="怎麼合作">
+      <ol className="grid md:grid-cols-3 md:gap-8">
+        {steps.map((step, i) => (
+          <li key={step.title} className="flex gap-3 border-t border-navy/15 py-4 md:pb-0">
+            <span aria-hidden="true" className="w-3 shrink-0 text-base font-semibold text-text-muted">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="text-base font-semibold text-navy">{step.title}</h3>
+              <p className="mt-1 text-[15px] text-text-muted leading-relaxed">{step.detail}</p>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ol>
+    </Section>
   );
 }
+
+const fieldLabel = 'block mb-1.5 text-sm font-medium text-navy';
+// 欄位字級維持 16px：小於 16px 時 iPhone 點欄位會自動放大畫面
+const fieldInput =
+  'w-full h-11 px-3 rounded border border-navy/25 bg-white text-base text-navy placeholder:text-navy/40 focus:outline-none focus:border-navy';
 
 function ContactSection() {
   const [formData, setFormData] = useState({ name: '', company: '', service: '', contact: '' });
@@ -453,50 +162,33 @@ function ContactSection() {
     }
   };
 
+  const update = (field: keyof typeof formData) => (e: { target: { value: string } }) =>
+    setFormData({ ...formData, [field]: e.target.value });
+
   return (
-    <section id="section-contact" className="w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="font-playfair text-navy font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          立即諮詢
-        </h2>
-        <p className="font-inter text-text-muted text-center mb-12">
-          填寫以下資料，維訊專員將於 24 小時內與您聯繫
-        </p>
+    <Section id="section-contact" title="立即諮詢" intro="填寫以下資料，維訊專員將於 24 小時內與您聯繫">
+      <div className="grid gap-8 md:grid-cols-5 md:gap-12">
         {submitted ? (
-          <div className="bg-navy rounded-xl p-12 text-center border-2 border-gold gold-box-glow">
-            <CheckCircle className="w-16 h-16 text-gold mx-auto mb-4" />
-            <h3 className="font-playfair text-2xl text-gold font-bold mb-2">感謝您的諮詢！</h3>
-            <p className="font-inter text-white/70">我們的專員將於 24 小時內與您聯繫。</p>
+          <div role="status" className="md:col-span-3 flex gap-3 border border-navy/15 rounded-md bg-slate-light p-5">
+            <CheckCircle className="w-5 h-5 mt-0.5 shrink-0 text-navy" aria-hidden="true" />
+            <div>
+              <h3 className="text-base font-semibold text-navy">感謝您的諮詢！</h3>
+              <p className="mt-1 text-[15px] text-text-muted">我們的專員將於 24 小時內與您聯繫。</p>
+            </div>
           </div>
         ) : (
-          <div className="bg-white rounded-xl p-8 border-2 border-navy/20 shadow-lg space-y-5">
+          <div className="md:col-span-3 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">姓名 *</label>
-              <input
-                type="text"
-                placeholder="您的姓名"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
+              <label htmlFor="contact-name" className={fieldLabel}>姓名 *</label>
+              <input id="contact-name" type="text" placeholder="您的姓名" value={formData.name} onChange={update('name')} className={fieldInput} />
             </div>
             <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">公司名稱 *</label>
-              <input
-                type="text"
-                placeholder="您的公司名稱"
-                value={formData.company}
-                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
+              <label htmlFor="contact-company" className={fieldLabel}>公司名稱 *</label>
+              <input id="contact-company" type="text" placeholder="您的公司名稱" value={formData.company} onChange={update('company')} className={fieldInput} />
             </div>
             <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">服務需求</label>
-              <select
-                value={formData.service}
-                onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors bg-white"
-              >
+              <label htmlFor="contact-service" className={fieldLabel}>服務需求</label>
+              <select id="contact-service" value={formData.service} onChange={update('service')} className={fieldInput}>
                 <option value="">請選擇服務</option>
                 <option value="新聞稿發佈">新聞稿發佈</option>
                 <option value="買家情報">買家情報</option>
@@ -504,94 +196,60 @@ function ContactSection() {
               </select>
             </div>
             <div>
-              <label className="font-inter text-sm text-navy font-semibold mb-2 block">聯絡方式 *（Email 或電話）</label>
-              <input
-                type="text"
-                placeholder="your@email.com 或 0912-345-678"
-                value={formData.contact}
-                onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg border-2 border-navy/20 font-inter text-navy focus:outline-none focus:border-gold transition-colors"
-              />
+              <label htmlFor="contact-reach" className={fieldLabel}>聯絡方式 *（Email 或電話）</label>
+              <input id="contact-reach" type="text" placeholder="your@email.com 或 0912-345-678" value={formData.contact} onChange={update('contact')} className={fieldInput} />
             </div>
             {error && (
-              <p role="alert" className="font-inter text-sm text-red-600 text-center">
+              <p role="alert" className="sm:col-span-2 text-sm text-red-600">
                 {error}
               </p>
             )}
             <button
               onClick={handleSubmit}
               disabled={sending}
-              className="w-full py-4 bg-navy text-white font-inter font-semibold rounded-lg hover:bg-gold hover:text-navy transition-all duration-300 text-lg disabled:opacity-60 disabled:cursor-not-allowed"
+              className="sm:justify-self-start h-11 px-8 rounded bg-navy text-white text-[15px] font-semibold hover:bg-navy-light disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {sending ? '送出中…' : '立即諮詢'}
+              {sending ? '送出中…' : '送出'}
             </button>
-            <p className="font-inter text-text-muted text-sm text-center">
-              或直接來電：<a href="tel:+886-4-36074568" className="text-navy font-semibold underline">04-36074568</a>
-            </p>
-            <p className="font-inter text-text-muted text-xs text-center">
-              或直接寄信至：<a href="mailto:weshareai168@gmail.com" className="text-gold underline">weshareai168@gmail.com</a>
-            </p>
           </div>
         )}
+        <div className="md:col-span-2 border-t md:border-t-0 md:border-l border-navy/15 pt-5 md:pt-0 md:pl-8 text-[15px] text-text-muted">
+          <p>
+            電話 <a href="tel:+886-4-36074568" className="text-navy underline underline-offset-4">04-36074568</a>
+          </p>
+          <p className="mt-2">
+            Email <a href="mailto:weshareai168@gmail.com" className="text-navy underline underline-offset-4">weshareai168@gmail.com</a>
+          </p>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="w-full overflow-x-hidden geometric-bg relative py-12 px-6 lg:pl-56">
-      <Particles />
-      <div className="max-w-6xl mx-auto relative z-10 text-center">
-        <p className="font-inter text-white/80 text-sm mb-1">台灣・台中市</p>
-        <p className="font-inter text-white/80 text-sm mb-4">
-          聯絡電話：<a href="tel:+886-4-36074568" className="text-gold hover:underline">04-36074568</a>
-          <span className="mx-2 text-white/30" aria-hidden="true">|</span>
-          <a href="mailto:weshareai168@gmail.com" className="text-gold hover:underline">weshareai168@gmail.com</a>
-        </p>
-        <p className="font-inter text-white text-lg mb-2">© 2026 維訊國際數位有限公司</p>
-        <p className="font-inter text-gold text-sm mb-4">
-          版權所有 · All Rights Reserved
-        </p>
-        <p className="font-inter text-white/50 text-xs">
-          WeShare Digital Co., Ltd. · 未經授權，禁止轉載或複製本站任何內容
-        </p>
+    <footer className="w-full bg-navy px-5 md:px-8 py-7">
+      <div className="max-w-5xl mx-auto flex flex-col gap-3 md:flex-row md:items-end md:justify-between text-[13px] text-white/70 leading-relaxed">
+        <div>
+          <p className="text-sm text-white">維訊國際數位有限公司</p>
+          <p>WeShare Digital Co., Ltd. 台灣・台中市</p>
+        </div>
+        <div className="md:text-right">
+          <Link to="/faq" className="inline-block py-1 text-white/85 underline underline-offset-4">完整常見問題</Link>
+          <p>© 2026 版權所有，未經授權禁止轉載或複製</p>
+        </div>
       </div>
     </footer>
   );
 }
 
 export function HomePage() {
-  const [activeSection, setActiveSection] = useState('section-1');
   const location = useLocation();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    navItems.forEach((item) => {
-      const element = document.getElementById(item.id);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // 支援從其他頁面（如 /faq）點擊「立即諮詢」後，帶著 #section-contact 錨點導回首頁時，自動捲動到該區塊
+  // 選單用 /#section-xxx 錨點跳到各區塊；從其他頁面（如 /faq）點過來時也會自動捲動
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.replace('#', '');
-      const element = document.getElementById(id);
+      const element = document.getElementById(location.hash.replace('#', ''));
       if (element) {
         setTimeout(() => element.scrollIntoView({ behavior: 'smooth' }), 100);
       }
@@ -599,26 +257,19 @@ export function HomePage() {
   }, [location]);
 
   return (
-    <div className="font-inter bg-navy min-h-screen">
-      <div className="lg:hidden">
-        <TopNav />
-      </div>
-      <Sidebar activeSection={activeSection} />
-      <main className="w-full pt-14 lg:pt-0">
+    <div className="font-inter bg-white min-h-screen">
+      <TopNav />
+      <main className="w-full pt-14">
         <Section1 />
-        <SectionDivider />
         <ServicesSection />
-        <SectionDivider />
         <Section2 />
-        <SectionDivider />
         <Section6 />
-        <SectionDivider />
-        <FAQSection />
-        <SectionDivider />
+        <Section id="section-faq" title="常見問題" tinted>
+          <FaqList />
+        </Section>
         <ContactSection />
-        <SectionDivider />
-        <Footer />
       </main>
+      <Footer />
     </div>
   );
 }
