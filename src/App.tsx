@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, Link, useLocation } from 'react-router-dom';
 import FaqList from './components/FaqList';
+import FitLines from './components/FitLines';
 import Section from './components/Section';
 import ServicesSection from './components/ServicesSection';
 import TopNav from './components/TopNav';
@@ -25,7 +26,10 @@ const facts = [
   { value: '100%', label: '全程專人代辦' },
 ];
 
-const audiences = ['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '觀光推廣', '科技新創'];
+const audiences = ['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '教育機構', '科技新創'];
+
+const brandLine = [['維訊國際數位｜', '國際新聞稿發佈與', '海外買家情報']];
+const slogan = [['全球媒體聲量 × ', 'AI 數據智能'], ['= 可量化的', '商機與影響力']];
 
 function Section1() {
   return (
@@ -37,10 +41,11 @@ function Section1() {
       />
       <div className="relative px-5 md:px-8 py-10 md:py-16">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-sm md:text-[15px] text-text-muted">維訊國際數位｜國際新聞稿發佈與海外買家情報</h1>
-          <h2 className="mt-3 text-[clamp(1.25rem,6.4vw,1.5625rem)] md:text-4xl font-semibold text-navy leading-snug md:leading-snug">
-            <span className="block">全球媒體聲量 × AI 數據智能</span>
-            <span className="block">= 可量化的商機與影響力</span>
+          <h1 className="text-sm md:text-[15px] text-text-muted">
+            <FitLines lines={brandLine} />
+          </h1>
+          <h2 className="mt-3 text-[1.5625rem] md:text-4xl font-semibold text-navy leading-snug md:leading-snug">
+            <FitLines lines={slogan} />
           </h2>
           <p className="mt-4 max-w-lg text-base text-text-dark leading-relaxed">
             協助企業、政府機關與各類品牌，把消息送上海外媒體，拓展海外市場。
@@ -57,6 +62,33 @@ function Section1() {
         </div>
       </div>
     </section>
+  );
+}
+
+// 媒體標誌跑馬燈：兩份相同的清單接在一起，移動一半寬度後重來就看不出接縫。
+// 使用者的裝置設定「減少動態」時，改成固定排列，只留一份
+function LogoMarquee() {
+  return (
+    <div className="mt-3 overflow-hidden bg-white border border-navy/15 rounded-md py-5">
+      <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+        {[false, true].map((copy) => (
+          <ul
+            key={String(copy)}
+            aria-hidden={copy}
+            className={`flex shrink-0 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-5 ${
+              copy ? 'motion-reduce:hidden' : ''
+            }`}
+          >
+            {mediaLogos.map((logo) => (
+              <li key={logo.name} className="flex flex-col items-center gap-1.5 px-5 md:px-8">
+                <img src={`/logos/${logo.file}`} alt={copy ? '' : logo.name} className="h-5 md:h-6 w-auto max-w-[140px] object-contain" />
+                <span className="text-xs text-text-muted whitespace-nowrap">{logo.zh}</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -85,14 +117,7 @@ function Section2() {
       </div>
 
       <h3 className="mt-8 text-[15px] font-semibold text-navy">可依市場選擇的媒體</h3>
-      <ul className="mt-3 grid grid-cols-4 lg:grid-cols-8 gap-x-3 gap-y-5 bg-white border border-navy/15 rounded-md px-3 py-5">
-        {mediaLogos.map((logo) => (
-          <li key={logo.name} className="flex flex-col items-center gap-1.5">
-            <img src={`/logos/${logo.file}`} alt={logo.name} className="h-5 md:h-6 max-w-full object-contain" />
-            <span className="text-xs text-text-muted whitespace-nowrap">{logo.zh}</span>
-          </li>
-        ))}
-      </ul>
+      <LogoMarquee />
     </Section>
   );
 }

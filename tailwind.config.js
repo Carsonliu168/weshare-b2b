@@ -20,6 +20,7 @@ export default {
         'inter': ['Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
       },
       animation: {
+        'marquee': 'marquee 45s linear infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.6s ease-out forwards',
@@ -29,6 +30,9 @@ export default {
         'particle': 'particle 15s linear infinite',
       },
       keyframes: {
+        marquee: {
+          to: { transform: 'translateX(-50%)' },
+        },
         pulseGlow: {
           '0%, 100%': { opacity: '0.4' },
           '50%': { opacity: '0.8' },
