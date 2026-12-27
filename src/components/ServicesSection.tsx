@@ -27,7 +27,7 @@ export default function ServicesSection() {
           <div className="md:col-span-3 rounded-xl bg-navy border-2 border-gold p-6 md:p-10 flex flex-col justify-center">
             <h3 className="font-playfair text-gold text-2xl md:text-4xl font-bold">國際新聞稿發佈</h3>
             <p className="mt-4 text-white text-base md:text-lg leading-relaxed">
-              涵蓋五大洲 120+ 國家，從撰稿到結案報告一次處理。
+              從撰稿到交付報告，一次處理。
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {included.map((item) => (

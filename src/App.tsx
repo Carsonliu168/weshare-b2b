@@ -5,17 +5,12 @@ import ServicesSection from './components/ServicesSection';
 import { submitInquiry } from './lib/submitInquiry';
 import FAQ from './pages/FAQ';
 import English from './pages/English';
-import {
-  XCircle,
-  CheckCircle,
-  ArrowUpRight,
-} from 'lucide-react';
+import { ArrowUpRight, CheckCircle } from 'lucide-react';
 
 const navItems = [
   { id: 'section-1', label: '執行總覽' },
   { id: 'section-services', label: '我們的服務' },
   { id: 'section-2', label: '媒體實績' },
-  { id: 'section-5', label: '競爭優勢' },
   { id: 'section-6', label: '合作流程' },
   { id: 'section-faq', label: '常見問題' },
   { id: 'section-contact', label: '立即諮詢' },
@@ -37,7 +32,7 @@ const mediaLogos = [
 function MediaLogoMarquee() {
   const logos = [...mediaLogos, ...mediaLogos];
   return (
-    <div className="mt-8 mb-4 overflow-hidden bg-white rounded-xl border border-gray-100 shadow-sm py-4">
+    <div className="mt-4 overflow-hidden bg-white rounded-xl border border-gray-100 shadow-sm py-4">
       <div className="marquee-track flex items-start gap-10 w-max">
         {logos.map((logo, i) => (
           <div key={`${logo.name}-${i}`} className="flex flex-col items-center flex-shrink-0">
@@ -272,7 +267,7 @@ function Section1() {
         </div>
 
         <p className="font-inter text-white/75 text-lg md:text-xl max-w-2xl mx-auto mb-6 animate-fade-in leading-relaxed" style={{ animationDelay: '1s' }}>
-          維訊核心服務：全球新聞稿發佈（涵蓋 AP、路透社等媒體，遍及五大洲 120+ 國家）、GEO 新聞稿寫法，以及以海關數據為主的海外買家情報——協助企業、政府機關與各類品牌取得國際曝光、拓展海外市場
+          協助企業、政府機關與各類品牌，把消息送上海外媒體，拓展海外市場。
         </p>
         <div className="flex flex-wrap justify-center gap-2 mb-12 animate-fade-in" style={{ animationDelay: '1.1s' }}>
           {['製造外銷', '生技醫療', '政府機關', '品牌活動', '國際會議', '觀光推廣', '科技新創'].map((tag) => (
@@ -289,7 +284,7 @@ function Section1() {
           </div>
           <div className="text-center py-4 sm:py-0">
             <AnimatedCounter end={100} suffix="%" />
-            <div className="font-inter text-white/70 text-sm mt-2">免技術門檻</div>
+            <div className="font-inter text-white/70 text-sm mt-2">全程專人代辦</div>
           </div>
         </div>
 
@@ -309,185 +304,35 @@ function Section1() {
 
 function Section2() {
   return (
-    <section id="section-2" className="min-h-screen w-full overflow-x-hidden bg-slate-light py-20 px-6 lg:pl-56">
+    <section id="section-2" className="w-full overflow-x-hidden bg-navy py-20 px-6 lg:pl-56">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-playfair text-navy font-bold mb-16 text-center leading-tight" style={{fontSize: "clamp(1.4rem, 4.5vw, 2rem)"}}>
-          從品牌曝光到商機轉化
+        <h2 className="font-playfair text-white font-bold mb-3 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
+          媒體刊登實績
         </h2>
-
-        <div className="bg-navy rounded-xl p-8 border-l-4 border-gold mb-12">
-          <p className="font-inter text-gold text-lg leading-relaxed">
-            維訊透過涵蓋全球五大洲、超過 120 個國家的通訊社網絡發稿，為企業、品牌與政府機關解決國際曝光難題，其中涵蓋 Yahoo 財經、美聯社、路透社等月活躍用戶上億的頂級媒體平台。每篇稿件發佈期間同步被 Google 等搜尋引擎收錄索引，強化曝光期間的國際能見度與搜尋觸及。
-          </p>
-        </div>
-
-        <MediaLogoMarquee />
-
-        {/* 媒體刊登實績 */}
-        <div className="mt-12 mb-16">
-          <h3 className="font-playfair text-2xl text-navy font-bold text-center mb-2">媒體刊登實績</h3>
-          <p className="font-inter text-text-muted text-center text-sm mb-8">以下為維訊透過通訊社網絡發佈之新聞稿，於 AP News、Reuters 新聞稿專區刊登的實例</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-xl overflow-hidden border-2 border-navy/20 shadow-lg">
-              <div className="bg-navy px-4 py-2 flex items-center gap-2">
-                <span className="font-inter text-white font-bold text-sm">AP</span>
-                <span className="font-inter text-white/90 text-xs">Associated Press · AP News</span>
-              </div>
-              <div className="h-64 md:h-72 overflow-hidden">
-                <img src="/press-ap.jpg" alt="AP News 刊登截圖" className="w-full h-full object-cover object-top" />
-              </div>
+        <p className="font-inter text-white/75 text-center mb-10">維訊發佈的新聞稿，刊登在 AP News、Reuters 新聞稿專區的實例</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-xl overflow-hidden border-2 border-gold/35">
+            <div className="bg-navy-light px-4 py-2 flex items-center gap-2">
+              <span className="font-inter text-white font-bold text-sm">AP</span>
+              <span className="font-inter text-white/90 text-xs">Associated Press · AP News</span>
             </div>
-            <div className="rounded-xl overflow-hidden border-2 border-navy/20 shadow-lg">
-              <div className="bg-[#FF8000] px-4 py-2 flex items-center gap-2">
-                <span className="font-inter text-white font-bold text-sm">Reuters</span>
-                <span className="font-inter text-white/90 text-xs">路透社 · 全球最大通訊社</span>
-              </div>
-              <div className="h-64 md:h-72 overflow-hidden">
-                <img src="/press-reuters.jpg" alt="Reuters 刊登截圖" className="w-full h-full object-cover object-top" />
-              </div>
+            <div className="h-64 md:h-72 overflow-hidden">
+              <img src="/press-ap.jpg" alt="AP News 刊登截圖" className="w-full h-full object-cover object-top" />
+            </div>
+          </div>
+          <div className="rounded-xl overflow-hidden border-2 border-gold/35">
+            <div className="bg-[#FF8000] px-4 py-2 flex items-center gap-2">
+              <span className="font-inter text-white font-bold text-sm">Reuters</span>
+              <span className="font-inter text-white/90 text-xs">路透社 · 全球最大通訊社</span>
+            </div>
+            <div className="h-64 md:h-72 overflow-hidden">
+              <img src="/press-reuters.jpg" alt="Reuters 刊登截圖" className="w-full h-full object-cover object-top" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
 
-function Section5() {
-  const rows = [
-    {
-      label: '海外買家情報',
-      traditional: '不提供',
-      saas: '需自行操作、整理',
-      weshare: '以海關數據整理潛在買家與同業動態',
-    },
-    {
-      label: '全球媒體矩陣',
-      traditional: '無全球媒體矩陣',
-      saas: '無媒體發佈資源',
-      weshare: '涵蓋全球五大洲 120+ 國家的通訊社網絡',
-    },
-    {
-      label: '執行方式',
-      traditional: '依賴人工執行',
-      saas: '無託管執行服務',
-      weshare: '情報蒐集與產製全代辦',
-    },
-    {
-      label: '技術/人力需求',
-      traditional: '需自行整理資料',
-      saas: '需客戶自行操作，學習曲線陡峭',
-      weshare: '零技術/數據人力需求',
-    },
-    {
-      label: '成效報告',
-      traditional: '品牌聲量難以量化轉換，缺乏歸因報告',
-      saas: '數據分散難整合',
-      weshare: '刊登清單與結案報告',
-    },
-    {
-      label: '國際拓展成本',
-      traditional: '國際展會成本高漲，ROI 下滑',
-      saas: null,
-      weshare: '媒體 × 商機情報整合',
-    },
-  ];
-
-  return (
-    <section id="section-5" className="min-h-screen w-full overflow-x-hidden geometric-bg relative py-20 px-6 lg:pl-56">
-      <Particles />
-      <div className="max-w-6xl mx-auto relative z-10">
-        <h2 className="font-playfair text-white font-bold mb-4 text-center" style={{fontSize: "clamp(1.5rem, 4vw, 2.2rem)"}}>
-          維訊國際數位的優勢
-        </h2>
-        <p className="font-inter text-gold text-center mb-12">
-          與傳統做法相比，維訊如何解決品牌國際曝光與商機轉化的痛點
-        </p>
-
-        {/* 手機版：一項一張卡片，維訊放最上面，不必往右滑 */}
-        <ul className="md:hidden space-y-4 mb-8">
-          {rows.map((row) => (
-            <li key={row.label} className="rounded-xl border border-gold/35 bg-navy-light overflow-hidden font-inter">
-              <h3 className="px-4 pt-4 text-white font-semibold">{row.label}</h3>
-              <p className="mt-3 px-4 py-3 bg-gold/15 flex items-start text-white font-semibold">
-                <CheckCircle className="w-5 h-5 mr-2.5 mt-0.5 text-gold flex-shrink-0" aria-hidden="true" />
-                <span>
-                  <span className="text-gold">維訊：</span>
-                  {row.weshare}
-                </span>
-              </p>
-              <div className="px-4 py-3 space-y-2 text-sm text-white/70">
-                {[['傳統公關公司', row.traditional], ['SaaS 軟體經銷商', row.saas]].map(([who, text]) =>
-                  text && (
-                    <p key={who} className="flex items-start">
-                      <XCircle className="w-4 h-4 mr-3 mt-0.5 text-red-400 flex-shrink-0" aria-hidden="true" />
-                      <span>{who}：{text}</span>
-                    </p>
-                  )
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden md:block overflow-x-auto mb-8 -mx-6 px-6 lg:mx-0 lg:px-0">
-          <table className="w-full min-w-[640px] border-collapse rounded-xl overflow-hidden">
-            <thead>
-              <tr>
-                <th className="text-left p-4 bg-transparent"></th>
-                <th className="text-left p-4 bg-white/5 text-white/50 font-inter text-sm font-semibold border-b-2 border-gold/20">
-                  傳統 PR 公關公司
-                </th>
-                <th className="text-left p-4 bg-white/5 text-white/50 font-inter text-sm font-semibold border-b-2 border-gold/20">
-                  SaaS 軟體經銷商
-                </th>
-                <th className="text-left p-4 bg-gradient-to-br from-gold to-yellow-200 text-navy font-inter text-sm font-semibold border-b-2 border-gold/20">
-                  維訊國際數位
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, i) => {
-                const stripe = i % 2 === 1;
-                return (
-                <tr key={i}>
-                  <td className={`p-4 text-white font-inter text-sm font-semibold border-b border-white/20 whitespace-nowrap ${stripe ? 'bg-white/[0.05]' : 'bg-white/[0.02]'}`}>
-                    {row.label}
-                  </td>
-                  <td className={`p-4 text-white/70 font-inter text-sm border-b border-white/20 ${stripe ? 'bg-white/[0.03]' : ''}`}>
-                    <span className="inline-flex items-center">
-                      <XCircle className="w-4 h-4 mr-2 text-red-400 flex-shrink-0" />
-                      {row.traditional}
-                    </span>
-                  </td>
-                  <td className={`p-4 text-white/70 font-inter text-sm border-b border-white/20 ${stripe ? 'bg-white/[0.03]' : ''}`}>
-                    {row.saas ? (
-                      <span className="inline-flex items-center">
-                        <XCircle className="w-4 h-4 mr-2 text-red-400 flex-shrink-0" />
-                        {row.saas}
-                      </span>
-                    ) : (
-                      <span className="text-white/30">—</span>
-                    )}
-                  </td>
-                  <td className={`p-4 text-white font-inter text-sm font-semibold border-b border-white/20 ${stripe ? 'bg-gold/[0.14]' : 'bg-gold/10'}`}>
-                    <span className="inline-flex items-center">
-                      <CheckCircle className="w-4 h-4 mr-2 text-gold flex-shrink-0" />
-                      {row.weshare}
-                    </span>
-                  </td>
-                </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="bg-navy rounded-xl p-8 border border-gold/40">
-          <p className="font-inter text-gold text-lg text-center leading-relaxed">
-            維訊團隊全程代為蒐集與產製情報，客戶無需企業內部建立技術團隊、無需追趕AI工具汰換浪潮，只需專注本業產品研發，接收並運用維訊持續為您掌握的商機情報，精準掌握市場動脈；業務決策與最終執行，仍由貴公司團隊主導。
-          </p>
-        </div>
+        <p className="mt-12 font-inter text-white/75 text-center text-sm">可依市場選擇的媒體</p>
+        <MediaLogoMarquee />
       </div>
     </section>
   );
@@ -765,8 +610,6 @@ export function HomePage() {
         <ServicesSection />
         <SectionDivider />
         <Section2 />
-        <SectionDivider />
-        <Section5 />
         <SectionDivider />
         <Section6 />
         <SectionDivider />
