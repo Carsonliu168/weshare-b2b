@@ -16,7 +16,7 @@ export interface PageSeo {
 
 const SITE = 'https://www.weshareai.tw';
 const BRAND = '維訊國際數位';
-const BRAND_EN = 'WeShare Digital';
+const BRAND_EN = 'Weshare International Digital';
 const absolute = (src: string) => (/^https?:/.test(src) ? src : SITE + src);
 
 const publisher = (name: string) => ({
@@ -94,7 +94,7 @@ const enPages: PageSeo[] = articlesEn.map((a) => ({
     inLanguage: 'en',
     image: [absolute(a.image ?? '/en/og-image.jpg')],
     author: { '@type': 'EducationalOrganization', name: a.school.nameEn, ...(a.school.website && { url: a.school.website }) },
-    publisher: publisher('WeShare Digital Co., Ltd.'),
+    publisher: publisher('Weshare International Digital'),
     mainEntityOfPage: `${SITE}/en/campus/${a.id}`,
     isBasedOn: isHomepage(a.sourceUrl) ? undefined : a.sourceUrl,
   },

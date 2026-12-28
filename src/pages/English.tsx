@@ -93,15 +93,15 @@ export default function English() {
     <div lang="en" className="font-inter bg-white text-slate-700 min-h-screen">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-          <a href="/en" className="font-semibold text-slate-900 tracking-tight whitespace-nowrap">
-            WeShare<span className="hidden sm:inline"> Digital</span>
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 py-3 flex items-center justify-between gap-3 sm:gap-4">
+          <a href="/en" className="text-[13px] sm:text-base leading-tight sm:leading-normal font-semibold text-slate-900 tracking-tight">
+            Weshare <span className="inline-block">International Digital</span>
           </a>
-          <nav className="flex items-center gap-4 text-sm whitespace-nowrap">
+          <nav className="shrink-0 flex items-center gap-3 sm:gap-4 text-sm whitespace-nowrap">
             <a href="#how-it-works" className="hidden sm:inline text-slate-600 hover:text-slate-900">How it works</a>
             <a href="#faq" className="hidden sm:inline text-slate-600 hover:text-slate-900">FAQ</a>
             <Link to="/" className="text-slate-600 hover:text-slate-900" hrefLang="zh-TW">中文</Link>
-            <a href={QUOTE_HREF} className="rounded-md px-4 py-2 font-semibold text-white" style={{ backgroundColor: ACCENT }}>
+            <a href={QUOTE_HREF} className="rounded-md px-3 sm:px-4 py-2 font-semibold text-white" style={{ backgroundColor: ACCENT }}>
               Get a quote
             </a>
           </nav>
@@ -299,7 +299,7 @@ export default function English() {
 
       <footer className="border-t border-slate-200">
         <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-slate-500 flex flex-wrap justify-between gap-2">
-          <span>© WeShare Digital Co., Ltd.</span>
+          <span>© Weshare International Digital</span>
           <Link to="/" className="hover:text-slate-800" hrefLang="zh-TW">中文網站</Link>
         </div>
       </footer>

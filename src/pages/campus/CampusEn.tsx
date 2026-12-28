@@ -26,16 +26,16 @@ function Layout({ zhPath, children }: { zhPath: string; children: ReactNode }) {
   return (
     <div lang="en" className="font-inter bg-white text-slate-700 min-h-screen flex flex-col">
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-5 md:px-6 py-2 flex items-center justify-between text-sm whitespace-nowrap">
-          <Link to="/en" className="py-2 text-base font-semibold text-slate-900 tracking-tight">
-            WeShare<span className="hidden sm:inline"> Digital</span>
+        <div className="max-w-6xl mx-auto px-5 md:px-6 py-2 flex items-center justify-between gap-4 text-sm">
+          <Link to="/en" className="py-2 text-base leading-tight font-semibold text-slate-900 tracking-tight">
+            Weshare <span className="inline-block">International Digital</span>
           </Link>
-          <Link to={zhPath} hrefLang="zh-TW" className="py-2 text-slate-600 hover:text-slate-900">中文</Link>
+          <Link to={zhPath} hrefLang="zh-TW" className="shrink-0 py-2 text-slate-600 hover:text-slate-900">中文</Link>
         </div>
       </header>
       <main className="flex-1 w-full px-5 md:px-6 py-8 md:py-14">{children}</main>
       <footer className="border-t border-slate-200 px-6 py-5 text-center text-sm text-slate-500">
-        <Link to="/en" className="inline-block py-2 hover:text-slate-800">WeShare Digital Co., Ltd.</Link>
+        <Link to="/en" className="inline-block py-2 hover:text-slate-800">Weshare International Digital</Link>
       </footer>
     </div>
   );
@@ -63,7 +63,7 @@ function Meta({ article: a, linkSchool }: { article: ArticleEn; linkSchool?: boo
           a.selfPublished ? 'border-slate-300 text-slate-600' : 'border-[#1F3A68] bg-[#1F3A68] text-white'
         }`}
       >
-        {a.selfPublished ? 'Previously published by the school' : 'Distributed by WeShare Digital'}
+        {a.selfPublished ? 'Previously published by the school' : 'Distributed by Weshare International Digital'}
       </p>
     </div>
   );
@@ -163,7 +163,7 @@ export function CampusArticleEn() {
       <Layout zhPath="/campus">
         <div className="max-w-3xl mx-auto py-16 text-center">
           <p>We couldn’t find this story.</p>
-          <Link to="/en" className={`inline-block mt-4 ${link}`}>WeShare Digital home</Link>
+          <Link to="/en" className={`inline-block mt-4 ${link}`}>Weshare International Digital home</Link>
         </div>
       </Layout>
     );
@@ -207,8 +207,8 @@ export function CampusArticleEn() {
             <h2 className="font-semibold text-base text-slate-900">Press release published on</h2>
             <p className="mt-1 text-slate-600 leading-relaxed">
               {a.selfPublished
-                ? 'The school published this press release itself. The text above is a summary by WeShare Digital.'
-                : 'WeShare Digital distributed the English press release. It appears in the press release sections of these sites.'}
+                ? 'The school published this press release itself. The text above is a summary by Weshare International Digital.'
+                : 'Weshare International Digital distributed the English press release. It appears in the press release sections of these sites.'}
             </p>
             <ul className="mt-3 space-y-3">
               {a.coverage.map((c) => (

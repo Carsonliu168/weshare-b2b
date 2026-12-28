@@ -236,7 +236,7 @@ function Footer() {
       <div className="max-w-5xl mx-auto flex flex-col gap-3 md:flex-row md:items-end md:justify-between text-[13px] text-white/70 leading-relaxed">
         <div>
           <p className="text-sm text-white">維訊國際數位有限公司</p>
-          <p>WeShare Digital Co., Ltd. 台灣・台中市</p>
+          <p>Weshare International Digital 台灣・台中市</p>
         </div>
         <div className="md:text-right">
           <Link to="/faq" className="inline-block py-1 text-white/85 underline underline-offset-4">完整常見問題</Link>
