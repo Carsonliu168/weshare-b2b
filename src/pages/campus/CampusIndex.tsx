@@ -14,6 +14,8 @@ export default function CampusIndex() {
   const [category, setCategory] = useState<string | null>(null);
   const school = activeSchools.find((s) => s.code === code);
   const pool = code ? articlesOf(code) : articles;
+  // 只列有文章的分類，而且兩種以上才需要篩選
+  const categories = CATEGORIES.filter((c) => pool.some((a) => a.categories.includes(c)));
   const shown = category ? pool.filter((a) => a.categories.includes(category)) : pool;
 
   return (
@@ -23,23 +25,25 @@ export default function CampusIndex() {
           {school ? `${school.name}新聞` : '學校新聞專區'}
         </h1>
         <p className="mt-2 mb-5 text-sm md:text-base text-white/70 leading-relaxed">
-          台灣各級學校的獲獎、國際交流與產學合作成果，每篇附學校官網原文連結。
+          台灣各級學校的獲獎與成果
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="依分類篩選">
-          {[null, ...CATEGORIES].map((c) => (
-            <button
-              key={c ?? 'all'}
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={`${chip} ${category === c ? on : off}`}
-            >
-              {c ?? '全部分類'}
-            </button>
-          ))}
-        </div>
+        {categories.length > 1 && (
+          <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="依分類篩選">
+            {[null, ...categories].map((c) => (
+              <button
+                key={c ?? 'all'}
+                onClick={() => setCategory(c)}
+                aria-pressed={category === c}
+                className={`${chip} ${category === c ? on : off}`}
+              >
+                {c ?? '全部分類'}
+              </button>
+            ))}
+          </div>
+        )}
 
-        {activeSchools.length > 0 && (
+        {activeSchools.length > 1 && (
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 text-sm" aria-label="依學校瀏覽">
             <span className="text-white/60">學校</span>
             {[{ code: undefined, name: '全部' }, ...activeSchools].map((s) => (

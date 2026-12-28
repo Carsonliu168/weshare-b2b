@@ -36,14 +36,14 @@ const zhPages: PageSeo[] = [
   {
     path: '/campus',
     title: `學校新聞專區｜${BRAND}`,
-    description: '台灣各級學校的獲獎、國際交流與產學合作成果，由維訊國際數位刊登，每篇附學校官網原文連結。',
+    description: '台灣各級學校的獲獎與成果新聞，由維訊國際數位刊登。',
     lastmod: articles[0]?.date,
     alternates: indexAlternates,
   },
   ...activeSchools.map((school) => ({
     path: `/campus/school/${school.code}`,
     title: `${school.name}新聞｜學校新聞專區｜${BRAND}`,
-    description: `${school.name}的獲獎與成果新聞，由維訊國際數位刊登，每篇附學校官網原文連結。`,
+    description: `${school.name}的獲獎與成果新聞，由維訊國際數位刊登。`,
     lastmod: articlesOf(school.code)[0]?.date,
     alternates: schoolAlternates(school.code),
   })),

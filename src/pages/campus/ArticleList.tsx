@@ -33,7 +33,7 @@ export default function ArticleList({ articles }: { articles: CampusArticle[] })
                 {a.title}
               </h2>
               <p className="mt-1.5 text-xs md:text-sm text-white/60">
-                {a.school.name}・<time dateTime={a.date}>{a.date}</time>・<span className="text-gold">{a.categories.join('、')}</span>
+                {a.school.name}・<time dateTime={a.date}>{a.date}</time>・<span className="text-gold whitespace-nowrap">{a.categories.join('、')}</span>
               </p>
               {a.field && <FieldTag name={a.field} />}
               <p className="mt-2 text-sm text-white/75 leading-relaxed line-clamp-2">{a.summary}</p>

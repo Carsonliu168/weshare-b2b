@@ -79,6 +79,7 @@ export function CampusIndexEn() {
   const [category, setCategory] = useState<string | null>(null);
   const school = activeSchoolsEn.find((s) => s.code === code);
   const pool = code ? articlesEnOf(code) : articlesEn;
+  const categories = CATEGORIES.filter((c) => pool.some((a) => a.categories.includes(c)));
   const shown = category ? pool.filter((a) => a.categories.includes(category)) : pool;
   const zhPath = activeSchools.some((s) => s.code === code) ? `/campus/school/${code}` : '/campus';
 
@@ -89,21 +90,23 @@ export function CampusIndexEn() {
           {school ? `News from ${school.nameEn}` : 'Campus News from Taiwan'}
         </h1>
         <p className="mt-3 mb-5 text-slate-600 leading-relaxed">
-          Awards, research and international projects from schools in Taiwan. Each story links to the original on the school’s website.
+          Awards, research and international projects from schools in Taiwan.
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by category">
-          {[null, ...CATEGORIES].map((c) => (
-            <button
-              key={c ?? 'all'}
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={`${chip} ${category === c ? on : off}`}
-            >
-              {c ? CATEGORY_EN[c] : 'All topics'}
-            </button>
-          ))}
-        </div>
+        {categories.length > 1 && (
+          <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by category">
+            {[null, ...categories].map((c) => (
+              <button
+                key={c ?? 'all'}
+                onClick={() => setCategory(c)}
+                aria-pressed={category === c}
+                className={`${chip} ${category === c ? on : off}`}
+              >
+                {c ? CATEGORY_EN[c] : 'All topics'}
+              </button>
+            ))}
+          </div>
+        )}
 
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 text-sm" aria-label="Browse by school">
           <span className="text-slate-500">School</span>

@@ -294,7 +294,7 @@ export function HomePage() {
         <ServicesSection />
         <Section2 />
         <Section6 />
-        {campusArticles.length >= 3 && <HomeCampusSection />}
+        {campusArticles.length > 0 && <HomeCampusSection />}
         <Section id="section-faq" title="常見問題" tinted>
           <FaqList />
         </Section>
