@@ -11,19 +11,20 @@ import English from './pages/English';
 import CampusIndex from './pages/campus/CampusIndex';
 import CampusArticle from './pages/campus/CampusArticle';
 import { CampusArticleEn, CampusIndexEn } from './pages/campus/CampusEn';
+import LogoMarquee from './components/LogoMarquee';
 import HomeCampusSection from './pages/campus/HomeCampusSection';
 import { articles as campusArticles } from './data/campus';
 import { CheckCircle } from 'lucide-react';
 
 const mediaLogos = [
-  { name: 'AP', zh: '美聯社', file: 'ap.png' },
-  { name: 'Reuters', zh: '路透社', file: 'reuters.png' },
-  { name: 'Yahoo', zh: '雅虎', file: 'yahoo.png' },
-  { name: 'AFP', zh: '法新社', file: 'afp.png' },
-  { name: 'Financial Times', zh: '金融時報', file: 'ft.png' },
-  { name: 'Asahi Shimbun', zh: '朝日新聞', file: 'asahi.png' },
-  { name: 'JIJI Press', zh: '時事通訊社', file: 'jiji.png' },
-  { name: 'Sankei News', zh: '產經新聞', file: 'sankei.png' },
+  { name: 'AP', caption: '美聯社', file: 'ap.png' },
+  { name: 'Reuters', caption: '路透社', file: 'reuters.png' },
+  { name: 'Yahoo', caption: '雅虎', file: 'yahoo.png' },
+  { name: 'AFP', caption: '法新社', file: 'afp.png' },
+  { name: 'Financial Times', caption: '金融時報', file: 'ft.png' },
+  { name: 'Asahi Shimbun', caption: '朝日新聞', file: 'asahi.png' },
+  { name: 'JIJI Press', caption: '時事通訊社', file: 'jiji.png' },
+  { name: 'Sankei News', caption: '產經新聞', file: 'sankei.png' },
 ];
 
 const facts = [
@@ -70,33 +71,6 @@ function Section1() {
   );
 }
 
-// 媒體標誌跑馬燈：兩份相同的清單接在一起，移動一半寬度後重來就看不出接縫。
-// 使用者的裝置設定「減少動態」時，改成固定排列，只留一份
-function LogoMarquee() {
-  return (
-    <div className="mt-3 overflow-hidden bg-white border border-navy/15 rounded-md py-5">
-      <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
-        {[false, true].map((copy) => (
-          <ul
-            key={String(copy)}
-            aria-hidden={copy}
-            className={`flex shrink-0 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-5 ${
-              copy ? 'motion-reduce:hidden' : ''
-            }`}
-          >
-            {mediaLogos.map((logo) => (
-              <li key={logo.name} className="flex flex-col items-center gap-1.5 px-5 md:px-8">
-                <img src={`/logos/${logo.file}`} alt={copy ? '' : logo.name} className="h-5 md:h-6 w-auto max-w-[140px] object-contain" />
-                <span className="text-xs text-text-muted whitespace-nowrap">{logo.zh}</span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const pressShots = [
   { name: 'AP News', zh: '美聯社', src: '/press-ap.jpg' },
   { name: 'Reuters', zh: '路透社', src: '/press-reuters.jpg' },
@@ -122,7 +96,7 @@ function Section2() {
       </div>
 
       <h3 className="mt-8 text-[15px] font-semibold text-navy">可依市場選擇的媒體</h3>
-      <LogoMarquee />
+      <LogoMarquee logos={mediaLogos} className="mt-3" />
     </Section>
   );
 }

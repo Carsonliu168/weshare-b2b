@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { faqsEn } from '../data/faqsEn';
 import QuoteForm from '../components/QuoteFormEn';
+import LogoMarquee from '../components/LogoMarquee';
 
 // English landing page for weshareai.tw/en
 // Audience: overseas (mainly US) companies that want press release distribution in Asia.
@@ -141,11 +142,7 @@ export default function English() {
         <section className="border-y border-slate-200 bg-slate-50">
           <div className="max-w-6xl mx-auto px-6 py-8">
             <p className="text-center text-sm text-slate-500 mb-6">Distribution available to outlets including</p>
-            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-              {logos.map((l) => (
-                <img key={l.file} src={`/logos/${l.file}`} alt={l.name} title={l.name} className="h-6 md:h-7 w-auto max-w-[120px] md:max-w-[150px] object-contain" loading="lazy" />
-              ))}
-            </div>
+            <LogoMarquee logos={logos} />
             <p className="text-center text-xs text-slate-500 mt-6">
               Available outlets vary by market, topic and each outlet's own requirements. Releases are published in press release or partner news sections, not as editorial coverage.
             </p>
