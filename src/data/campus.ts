@@ -25,6 +25,7 @@ export interface Coverage {
   url: string;
   shot?: string;
   removed?: boolean;
+  linkZh?: boolean; // 中文頁也列出媒體名稱與連結（不放截圖）
 }
 
 // 新聞稿的中文媒體刊登頁（選填），只顯示在中文頁
@@ -63,7 +64,7 @@ export interface CampusArticle {
   releaseTitle?: string;
   releaseBody: string[];
   coverageZh?: CoverageZh[];
-  coverage?: Coverage[]; // 海外刊登，只顯示在英文頁
+  coverage?: Coverage[]; // 海外刊登，完整清單在英文頁；中文頁只列勾選 linkZh 的媒體連結
   // 英文版（選填）：有填 bodyEn 才會產生 /en/campus/ 的英文頁，這時英文標題和摘要必填
   titleEn?: string;
   summaryEn?: string;

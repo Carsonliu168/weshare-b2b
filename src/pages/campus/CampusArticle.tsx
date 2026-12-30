@@ -20,6 +20,8 @@ export default function CampusArticle() {
     );
   }
 
+  const intlLinks = a.coverage?.filter((c) => c.linkZh && !c.removed) ?? [];
+
   return (
     <CampusLayout>
       <article className="max-w-3xl mx-auto">
@@ -94,6 +96,33 @@ export default function CampusArticle() {
                 <CoverageZhItem key={c.url} item={c} />
               ))}
             </ul>
+          </section>
+        )}
+
+        {intlLinks.length > 0 && (
+          <section className="mt-8 border-t border-white/10 pt-5">
+            <h2 className="text-base font-semibold text-white">國際媒體刊登</h2>
+            {/* 每個名稱前都有分隔線，清單往左移出一格並裁掉，換行時行首才不會多一條線 */}
+            <div className="mt-2 overflow-hidden text-[15px] md:text-base">
+              <ul className="-ml-[1.25em] flex flex-wrap">
+                {intlLinks.map((c) => (
+                  <li key={c.url} className="whitespace-nowrap">
+                    <span aria-hidden="true" className="inline-block w-[1.25em] text-center text-white/40">｜</span>
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-block py-1.5 text-white underline underline-offset-4 decoration-gold/60 hover:text-gold"
+                    >
+                      {c.nameEn || c.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-1 text-[13px] text-white/65">
+              英文新聞稿由維訊國際數位（Weshare International Digital）發佈
+            </p>
           </section>
         )}
 

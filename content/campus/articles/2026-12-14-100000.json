@@ -35,7 +35,8 @@
       "name": "AP News 美聯社（美國）",
       "url": "https://apnews.com/d05eab21347a93d5dd50149e594d3621",
       "shot": "/campus/uploads/apnews.jpg",
-      "nameEn": "AP News"
+      "nameEn": "AP News",
+      "linkZh": true
     },
     {
       "name": "WRAL 財經頁（美國）",
@@ -47,19 +48,22 @@
       "name": "Barchart（美國）",
       "url": "https://www.barchart.com/press-releases/9270949/tunghai-university-s-department-of-industrial-design-wins-60-design-awards-in-four-years-through-personalized-education-from-red-dot-to-idea-and-fada",
       "shot": "/campus/uploads/barchart.jpg",
-      "nameEn": "Barchart"
+      "nameEn": "Barchart",
+      "linkZh": true
     },
     {
       "name": "StreetInsider（美國）",
       "url": "https://www.streetinsider.com/GetNews/Tunghai+University%E2%80%99s+Department+of+Industrial+Design+Wins+60+Design+Awards+in+Four+Years+Through+Personalized+Education%2C+From+Red+Dot+to+IDEA+and+FADA/27470516.html",
       "shot": "/campus/uploads/streetinsider.jpg",
-      "nameEn": "StreetInsider"
+      "nameEn": "StreetInsider",
+      "linkZh": true
     },
     {
       "name": "MENAFN",
       "url": "https://menafn.com/1112110497/Tunghai-Universitys-Department-Of-Industrial-Design-Wins-60-Design-Awards-In-Four-Years-Through-Personalized-Education-From-Red-Dot-To-IDEA-And-FADA",
       "shot": "/campus/uploads/menafn.jpg",
-      "nameEn": "MENAFN"
+      "nameEn": "MENAFN",
+      "linkZh": true
     },
     {
       "name": "openPR",

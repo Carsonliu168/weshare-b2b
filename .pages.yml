@@ -118,7 +118,7 @@ content:
 
       - name: coverage
         label: 海外刊登（可不填）
-        description: 只顯示在英文頁；維訊發佈後的海外刊登頁，一個連結一列；要先取得學校同意
+        description: 完整清單顯示在英文頁；維訊發佈後的海外刊登頁，一個連結一列；要先取得學校同意
         type: object
         list:
           collapsible: { summary: '{name}' }
@@ -134,6 +134,10 @@ content:
           - name: removed
             label: 原頁面已下架
             description: 勾選後不再顯示連結，只留截圖並註明已下架
+            type: boolean
+          - name: linkZh
+            label: 中文頁也放連結
+            description: 勾選後，中文頁的「國際媒體刊登」會列出這家媒體的名稱與連結
             type: boolean
 
   - name: international
