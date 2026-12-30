@@ -24,10 +24,10 @@ export default function CampusRelease() {
   return (
     <ReleaseLayout>
       <article className="max-w-3xl mx-auto">
-        <h1 className="font-bold text-black leading-tight" style={{ fontSize: 'clamp(1.65rem, 5vw, 2.75rem)' }}>
-          {/* 全形空格前後各自成行，避免斷在詞中間 */}
+        <h1 className="font-bold text-black leading-tight" style={{ fontSize: 'clamp(1.2rem, 6.2vw, 2.75rem)' }}>
+          {/* 全形空格前後各自成行；數字前用不斷行空格，避免「TOP 50」被拆開 */}
           {a.releaseTitle!.split('\u3000').map((part, i) => (
-            <span key={i} className="inline-block mr-[0.5em] last:mr-0">{part}</span>
+            <span key={i} className="inline-block mr-[0.5em] last:mr-0">{part.replace(/ (?=\d)/g, '\u00a0')}</span>
           ))}
         </h1>
         <p className="mt-4 pb-5 border-b border-neutral-300 text-sm md:text-base text-neutral-600">
