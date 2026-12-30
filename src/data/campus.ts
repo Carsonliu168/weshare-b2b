@@ -47,8 +47,7 @@ export interface CampusArticle {
   id: string;
   title: string;
   school: School;
-  date: string; // YYYY-MM-DD，維訊刊登日期
-  originalDate?: string; // 學校原發布日期，跟刊登日期不同時才填
+  date: string; // YYYY-MM-DD
   categories: string[]; // 一篇可以放兩個分類，第一個是主分類
   field?: string; // 應用領域，例：智慧醫療
   fieldEn?: string; // 有英文版且有填應用領域時必填
@@ -126,7 +125,6 @@ export const articles: CampusArticle[] = Object.entries(articleFiles)
     return {
       ...raw,
       ...common(raw, id),
-      originalDate: raw.originalDate?.slice(0, 10),
       releaseBody: paragraphs(raw.releaseBody),
       coverageZh: raw.coverageZh
         ?.filter((c) => c.name && c.title && /^https?:\/\//.test(c.url))

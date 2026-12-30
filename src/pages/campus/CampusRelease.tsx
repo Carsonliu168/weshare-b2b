@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { articles, isHomepage } from '../../data/campus';
 import ArticleBody from './ArticleBody';
-import ArticleDate from './ArticleDate';
 import CampusLayout from './CampusLayout';
 
 // 完整新聞稿頁：從文章頁下方的「完整新聞稿」點進來
@@ -28,7 +27,7 @@ export default function CampusRelease() {
           {a.releaseTitle}
         </h1>
         <p className="mt-3 text-sm text-white/65">
-          維訊國際數位刊登・<ArticleDate date={a.date} originalDate={a.originalDate} />
+          維訊國際數位刊登 <time dateTime={a.date}>{a.date}</time>
         </p>
 
         <section className="mt-6 border-t border-white/10 pt-6 space-y-4 text-base text-white/85 leading-loose">

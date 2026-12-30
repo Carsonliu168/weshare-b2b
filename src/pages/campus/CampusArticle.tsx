@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { articles, isHomepage } from '../../data/campus';
 import ArticleBody from './ArticleBody';
-import ArticleDate from './ArticleDate';
 import CampusLayout from './CampusLayout';
 import CoverageZhItem from './CoverageZhItem';
 import FieldTag from './FieldTag';
@@ -31,7 +30,7 @@ export default function CampusArticle() {
           <Link to={`/campus/school/${a.school.code}`} className="text-gold underline underline-offset-4">
             {a.school.name}
           </Link>
-          ・<ArticleDate date={a.date} originalDate={a.originalDate} />・{a.categories.join('、')}
+          ・{a.releaseBody.length > 0 && '維訊國際數位刊登 '}<time dateTime={a.date}>{a.date}</time>・{a.categories.join('、')}
         </p>
         {a.field && <FieldTag name={a.field} />}
 
