@@ -6,9 +6,10 @@ interface Props {
   noteClass: string;
 }
 
-// 內文與照片：第一張放最前面，之後每兩段放一張，段落不夠時其餘照片接在文末
+// 內文與照片：第一張放最前面，之後每兩段放一張；照片多、段落不夠時平均分散，避免全擠在文末
 export default function ArticleBody({ paragraphs, photos, note, captionClass, noteClass }: Props) {
-  const slot = (i: number) => Math.min(i * 2, paragraphs.length);
+  const step = Math.min(2, paragraphs.length / Math.max(photos.length - 1, 1));
+  const slot = (i: number) => Math.round(i * step);
   const photosAt = (n: number) =>
     photos
       .filter((_, i) => slot(i) === n)
