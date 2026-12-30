@@ -59,6 +59,9 @@ export interface CampusArticle {
   image?: string; // 列表縮圖與社群分享圖，取第一張照片
   photoNote?: string; // 照片來源說明，沒填就寫「照片由○○提供」
   photoNoteEn?: string;
+  // 完整新聞稿（選填）：有填 releaseBody 才會產生 /campus/<id>/press，文章頁下方也會出現連結
+  releaseTitle?: string;
+  releaseBody: string[];
   coverageZh?: CoverageZh[];
   coverage?: Coverage[]; // 海外刊登，只顯示在英文頁
   // 英文版（選填）：有填 bodyEn 才會產生 /en/campus/ 的英文頁，這時英文標題和摘要必填
@@ -68,9 +71,10 @@ export interface CampusArticle {
   bodyEn: string[];
 }
 
-type RawArticle = Omit<CampusArticle, 'id' | 'school' | 'body' | 'image' | 'photos' | 'factsEn' | 'bodyEn'> & {
+type RawArticle = Omit<CampusArticle, 'id' | 'school' | 'body' | 'image' | 'photos' | 'factsEn' | 'bodyEn' | 'releaseBody'> & {
   school: string;
   body: string;
+  releaseBody?: string;
   photos?: Photo[];
   factsEn?: CampusArticle['factsEn'];
   bodyEn?: string;
@@ -117,9 +121,11 @@ export const articles: CampusArticle[] = Object.entries(articleFiles)
     if (raw.bodyEn && !(raw.titleEn && raw.summaryEn)) throw new Error(`學校新聞 ${id} 有英文內文，請補上英文標題和英文摘要`);
     if (raw.bodyEn && raw.field && !raw.fieldEn) throw new Error(`學校新聞 ${id} 有英文內文，請補上應用領域的英文`);
     if (raw.bodyEn && !school.nameEn) throw new Error(`學校新聞 ${id} 有英文版，請先在後台「學校」填「${school.name}」的英文校名`);
+    if (raw.releaseBody && !raw.releaseTitle) throw new Error(`學校新聞 ${id} 有完整新聞稿，請補上新聞稿標題`);
     return {
       ...raw,
       ...common(raw, id),
+      releaseBody: paragraphs(raw.releaseBody),
       coverageZh: raw.coverageZh
         ?.filter((c) => c.name && c.title && /^https?:\/\//.test(c.url))
         .map((c) => ({ ...c, date: c.date.slice(0, 10) })),

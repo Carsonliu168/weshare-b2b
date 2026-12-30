@@ -73,6 +73,33 @@ const zhPages: PageSeo[] = [
   })),
 ];
 
+// 完整新聞稿頁
+const releasePages: PageSeo[] = articles
+  .filter((a) => a.releaseBody.length > 0)
+  .map((a) => ({
+    path: `/campus/${a.id}/press`,
+    title: `${a.releaseTitle}｜${BRAND}`,
+    description: a.summary,
+    lastmod: a.date,
+    ogType: 'article',
+    image: a.image && absolute(a.image),
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: a.releaseTitle,
+      description: a.summary,
+      datePublished: a.date,
+      articleSection: a.categories,
+      keywords: a.field,
+      inLanguage: 'zh-TW',
+      image: [absolute(a.image ?? '/og-image-v3.png')],
+      author: { '@type': 'EducationalOrganization', name: a.school.name, ...(a.school.website && { url: a.school.website }) },
+      publisher: publisher(BRAND),
+      mainEntityOfPage: `${SITE}/campus/${a.id}/press`,
+      isBasedOn: isHomepage(a.sourceUrl) ? undefined : a.sourceUrl,
+    },
+  }));
+
 // 國際新聞發佈區的文章
 const enPages: PageSeo[] = articlesEn.map((a) => ({
   path: `/en/campus/${a.id}`,
@@ -118,4 +145,4 @@ const enSchoolPages: PageSeo[] = activeSchoolsEn.map((school) => ({
   alternates: schoolAlternates(school.code),
 }));
 
-export const campusPages: PageSeo[] = [...zhPages, ...(hasIndexEn ? [enIndex, ...enSchoolPages] : []), ...enPages];
+export const campusPages: PageSeo[] = [...zhPages, ...releasePages, ...(hasIndexEn ? [enIndex, ...enSchoolPages] : []), ...enPages];

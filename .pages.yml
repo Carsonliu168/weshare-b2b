@@ -59,6 +59,11 @@ content:
         description: 換行就是新的一段
         type: text
         required: true
+      - { name: releaseTitle, label: 新聞稿標題（有完整新聞稿時必填）, type: string }
+      - name: releaseBody
+        label: 完整新聞稿（可不填）
+        description: 填了才會產生新聞稿頁，文章頁下方會出現連結；貼學校提供的全文，換行就是新的一段
+        type: text
       - name: sourceUrl
         label: 學校官網原文連結
         type: string

@@ -49,8 +49,8 @@ const routes = [
 ];
 
 async function main() {
-  const { HomePage, FAQ, faqs, English, faqsEn, CampusIndex, CampusArticle, CampusIndexEn, CampusArticleEn, campusPages } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
-  const components = { HomePage, FAQ, English, CampusIndex, CampusArticle, CampusIndexEn, CampusArticleEn };
+  const { HomePage, FAQ, faqs, English, faqsEn, CampusIndex, CampusArticle, CampusRelease, CampusIndexEn, CampusArticleEn, campusPages } = await import(resolve(root, 'dist-ssr/ssr-entry.js'));
+  const components = { HomePage, FAQ, English, CampusIndex, CampusArticle, CampusRelease, CampusIndexEn, CampusArticleEn };
   const faqLists = { faqs, faqsEn };
 
   const indexPath = resolve(root, 'dist/index.html');
@@ -73,6 +73,8 @@ async function main() {
         ? { pattern: '/en/campus/school/:code', componentKey: 'CampusIndexEn' }
         : page.path.startsWith('/en/campus/')
         ? { pattern: '/en/campus/:id', componentKey: 'CampusArticleEn' }
+        : page.path.endsWith('/press')
+        ? { pattern: '/campus/:id/press', componentKey: 'CampusRelease' }
         : { pattern: '/campus/:id', componentKey: 'CampusArticle' }),
   }));
 

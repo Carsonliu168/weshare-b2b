@@ -58,6 +58,33 @@ export default function CampusArticle() {
           />
         </section>
 
+        {a.releaseBody.length > 0 && (
+          <section className="mt-8 border-t border-white/10 pt-5">
+            <h2 className="text-base font-semibold text-white">完整新聞稿</h2>
+            <Link
+              to={`/campus/${a.id}/press`}
+              className="group mt-3 flex gap-4 rounded-md border border-white/15 p-4 hover:border-gold/60"
+            >
+              {a.image && (
+                <img
+                  src={a.image}
+                  alt=""
+                  loading="lazy"
+                  className="shrink-0 self-start w-24 h-[72px] md:w-32 md:h-24 object-cover rounded"
+                />
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] text-white/65">
+                  維訊國際數位 <time dateTime={a.date} className="ml-2">{a.date}</time>
+                </span>
+                <span className="mt-1 block text-[15px] md:text-base leading-relaxed text-white underline underline-offset-4 decoration-gold/60 group-hover:text-gold">
+                  {a.releaseTitle}
+                </span>
+              </span>
+            </Link>
+          </section>
+        )}
+
         {!!a.coverageZh?.length && (
           <section className="mt-8 border-t border-white/10 pt-5">
             <h2 className="text-base font-semibold text-white">中文媒體刊登</h2>

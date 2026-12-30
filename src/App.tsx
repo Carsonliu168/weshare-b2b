@@ -10,6 +10,7 @@ import FAQ from './pages/FAQ';
 import English from './pages/English';
 import CampusIndex from './pages/campus/CampusIndex';
 import CampusArticle from './pages/campus/CampusArticle';
+import CampusRelease from './pages/campus/CampusRelease';
 import { CampusArticleEn, CampusIndexEn } from './pages/campus/CampusEn';
 import LogoMarquee from './components/LogoMarquee';
 import HomeCampusSection from './pages/campus/HomeCampusSection';
@@ -290,6 +291,7 @@ function App() {
         <Route path="/campus" element={<CampusIndex />} />
         <Route path="/campus/school/:code" element={<CampusIndex key="school" />} />
         <Route path="/campus/:id" element={<CampusArticle />} />
+        <Route path="/campus/:id/press" element={<CampusRelease />} />
         <Route path="/en/campus" element={<CampusIndexEn />} />
         <Route path="/en/campus/school/:code" element={<CampusIndexEn key="school" />} />
         <Route path="/en/campus/:id" element={<CampusArticleEn />} />
