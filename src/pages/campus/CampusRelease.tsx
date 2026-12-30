@@ -31,25 +31,25 @@ export default function CampusRelease() {
           ))}
         </h1>
         <p className="mt-4 pb-5 border-b border-neutral-300 text-sm md:text-base text-neutral-600">
-          維訊國際數位刊登 <time dateTime={a.date}>{a.date}</time>
+          編輯室｜<time dateTime={a.date}>{a.date}</time>
         </p>
 
         <section className="mt-6 space-y-5 text-[17px] md:text-lg text-neutral-900 leading-[1.9] md:leading-[1.9] [&_img]:rounded-none">
           <ArticleBody
             paragraphs={a.releaseBody}
             photos={a.photos.map((p) => ({ src: p.src, caption: p.caption }))}
-            note={a.photoNote || `照片由${a.school.name}提供`}
             captionClass="text-neutral-800"
-            noteClass="text-neutral-600"
           />
         </section>
 
         <p className="mt-10 border-t border-neutral-300 pt-5 text-sm text-neutral-700 leading-relaxed break-words">
-          新聞稿提供：{a.school.name}（{isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：
+          {/* 來源只在文末標一次；照片另有來源說明時才分開寫 */}
+          新聞稿{a.photos.length > 0 && !a.photoNote && '及照片'}提供：{a.school.name}（{isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：
           <a href={a.sourceUrl} target="_blank" rel="noopener" className={`${link} break-all`}>
             {new URL(a.sourceUrl).hostname}
           </a>
           ）
+          {a.photos.length > 0 && a.photoNote && <span className="block">{a.photoNote}</span>}
         </p>
         <Link to={`/campus/${a.id}`} className="inline-block mt-6 py-2 text-sm font-semibold text-blue-800">← 回新聞摘要</Link>
       </article>
