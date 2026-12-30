@@ -29,6 +29,7 @@ content:
         required: true
         options: { collection: schools, value: '{fields.code}', label: '{fields.name}' }
       - { name: date, label: 日期, type: date, required: true }
+      - { name: originalDate, label: 學校原發布日期（跟上面日期不同時才填）, type: date }
       - name: categories
         label: 分類
         description: 最多選兩個，第一個是主分類
