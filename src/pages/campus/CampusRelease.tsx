@@ -31,7 +31,7 @@ export default function CampusRelease() {
           ))}
         </h1>
         <p className="mt-4 pb-5 border-b border-neutral-300 text-sm md:text-base text-neutral-600">
-          編輯室｜<time dateTime={a.date}>{a.date}</time>
+          編輯部｜<time dateTime={a.date}>{a.date}</time>
         </p>
 
         <section className="mt-6 space-y-5 text-[17px] md:text-lg text-neutral-900 leading-[1.9] md:leading-[1.9] [&_img]:rounded-none">
