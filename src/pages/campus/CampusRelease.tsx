@@ -24,8 +24,7 @@ export default function CampusRelease() {
   return (
     <ReleaseLayout>
       <article className="max-w-3xl mx-auto">
-        <p className="text-sm md:text-base font-semibold text-blue-800">新聞稿</p>
-        <h1 className="mt-2 font-bold text-black leading-tight" style={{ fontSize: 'clamp(1.65rem, 5vw, 2.75rem)' }}>
+        <h1 className="font-bold text-black leading-tight" style={{ fontSize: 'clamp(1.65rem, 5vw, 2.75rem)' }}>
           {/* 全形空格前後各自成行，避免斷在詞中間 */}
           {a.releaseTitle!.split('\u3000').map((part, i) => (
             <span key={i} className="inline-block mr-[0.5em] last:mr-0">{part}</span>
