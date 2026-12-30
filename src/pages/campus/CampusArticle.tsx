@@ -21,6 +21,9 @@ export default function CampusArticle() {
   }
 
   const intlLinks = a.coverage?.filter((c) => c.linkZh && !c.removed) ?? [];
+  // 有完整新聞稿的文章，來源只在文末標一次，照片下只放圖說
+  const hasRelease = a.releaseBody.length > 0;
+  const sourceLabel = isHomepage(a.sourceUrl) ? '學校網站' : '原文';
 
   return (
     <CampusLayout>
@@ -32,7 +35,7 @@ export default function CampusArticle() {
           <Link to={`/campus/school/${a.school.code}`} className="text-gold underline underline-offset-4">
             {a.school.name}
           </Link>
-          ・{a.releaseBody.length > 0 && '維訊國際數位刊登 '}<time dateTime={a.date}>{a.date}</time>・{a.categories.join('、')}
+          ・{hasRelease && '維訊國際數位刊登 '}<time dateTime={a.date}>{a.date}</time>・{a.categories.join('、')}
         </p>
         {a.field && <FieldTag name={a.field} />}
 
@@ -54,13 +57,13 @@ export default function CampusArticle() {
           <ArticleBody
             paragraphs={a.body}
             photos={a.photos.map((p) => ({ src: p.src, caption: p.caption }))}
-            note={a.photoNote || `照片由${a.school.name}提供`}
+            note={hasRelease ? undefined : a.photoNote || `照片由${a.school.name}提供`}
             captionClass="text-white/85"
             noteClass="text-white/65"
           />
         </section>
 
-        {a.releaseBody.length > 0 && (
+        {hasRelease && (
           <section className="mt-8 border-t border-white/10 pt-5">
             <h2 className="text-base font-semibold text-white">完整新聞稿</h2>
             <Link
@@ -127,10 +130,14 @@ export default function CampusArticle() {
         )}
 
         <p className="mt-8 border-t border-white/10 pt-5 text-sm text-white/70 leading-relaxed break-words">
-          {isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：{a.school.name}官網，
+          {hasRelease
+            ? `新聞稿${a.photos.length > 0 && !a.photoNote ? '及照片' : ''}提供：${a.school.name}（${sourceLabel}：`
+            : `${sourceLabel}：${a.school.name}官網，`}
           <a href={a.sourceUrl} target="_blank" rel="noopener" className="inline-block text-gold underline">
             {new URL(a.sourceUrl).hostname}
           </a>
+          {hasRelease && '）'}
+          {hasRelease && a.photos.length > 0 && a.photoNote && <span className="block">{a.photoNote}</span>}
         </p>
         <Link to="/campus" className="inline-block mt-6 py-2 text-sm text-gold">← 回學校新聞專區</Link>
       </article>
