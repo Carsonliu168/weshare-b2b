@@ -51,6 +51,9 @@ export default function CampusRelease() {
           ）
           {a.photos.length > 0 && a.photoNote && <span className="block">{a.photoNote}</span>}
         </p>
+        <p className="mt-2 text-[13px] text-neutral-600 leading-relaxed">
+          新聞稿由<Link to="/" className={link}>維訊國際數位（Weshare International Digital）</Link>刊登
+        </p>
         <Link to={`/campus/${a.id}`} className="inline-block mt-6 py-2 text-sm font-semibold text-blue-800">← 回新聞摘要</Link>
       </article>
     </ReleaseLayout>
