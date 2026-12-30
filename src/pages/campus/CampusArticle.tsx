@@ -128,7 +128,7 @@ export default function CampusArticle() {
 
         <p className="mt-8 border-t border-white/10 pt-5 text-sm text-white/70 leading-relaxed break-words">
           {isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：{a.school.name}官網，
-          <a href={a.sourceUrl} target="_blank" rel="noopener" className="text-gold underline break-all">
+          <a href={a.sourceUrl} target="_blank" rel="noopener" className="inline-block text-gold underline">
             {new URL(a.sourceUrl).hostname}
           </a>
         </p>

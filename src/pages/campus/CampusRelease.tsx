@@ -45,7 +45,7 @@ export default function CampusRelease() {
         <p className="mt-10 border-t border-neutral-300 pt-5 text-sm text-neutral-700 leading-relaxed break-words">
           {/* 來源只在文末標一次；照片另有來源說明時才分開寫 */}
           新聞稿{a.photos.length > 0 && !a.photoNote && '及照片'}提供：{a.school.name}（{isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：
-          <a href={a.sourceUrl} target="_blank" rel="noopener" className={`${link} break-all`}>
+          <a href={a.sourceUrl} target="_blank" rel="noopener" className={`${link} inline-block`}>
             {new URL(a.sourceUrl).hostname}
           </a>
           ）
