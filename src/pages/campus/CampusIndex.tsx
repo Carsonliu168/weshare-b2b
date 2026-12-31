@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CATEGORIES, activeSchools, articles, articlesOf } from '../../data/campus';
+import { CATEGORIES, activeSchools, articles, articlesOf, newsroomEnPath, schoolEnPath } from '../../data/campus';
 import ArticleList from './ArticleList';
 import CampusLayout from './CampusLayout';
 
@@ -19,7 +19,7 @@ export default function CampusIndex() {
   const shown = category ? pool.filter((a) => a.categories.includes(category)) : pool;
 
   return (
-    <CampusLayout>
+    <CampusLayout enPath={code ? schoolEnPath(code) : newsroomEnPath} notice={code && '目前僅提供中文版'}>
       <div className="max-w-4xl mx-auto">
         <h1 className="font-playfair text-gold font-bold" style={{ fontSize: 'clamp(1.7rem, 5vw, 2.6rem)' }}>
           {school ? `${school.name}新聞` : '學校新聞專區'}

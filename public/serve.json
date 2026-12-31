@@ -1,3 +1,4 @@
 {
+  "directoryListing": false,
   "redirects": [{ "source": "/pricing", "destination": "/", "type": 301 }]
 }

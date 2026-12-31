@@ -31,7 +31,7 @@ export default function CampusArticle() {
   );
 
   return (
-    <CampusLayout>
+    <CampusLayout enPath={a.bodyEn.length > 0 ? `/en/campus/${a.id}` : undefined} notice="本篇目前僅提供中文版">
       <article className="max-w-3xl mx-auto">
         <h1 className="text-white font-bold leading-snug" style={{ fontSize: 'clamp(1.35rem, 4.5vw, 2.2rem)' }}>
           {a.title}

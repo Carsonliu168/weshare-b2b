@@ -201,6 +201,13 @@ export const activeSchools = schools.filter((s) => articlesOf(s.code).length > 0
 
 export const articlesEnOf = (code: string) => articlesEn.filter((a) => a.school.code === code);
 
+// 某一校的英文頁；這校沒有英文稿就是 undefined
+export const schoolEnPath = (code: string) => {
+  const [first] = articlesEnOf(code);
+  if (!first) return undefined;
+  return hasIndexEn ? `/en/campus/school/${code}` : `/en/campus/${first.id}`;
+};
+
 // 國際新聞發佈區有文章的學校，依英文校名排序
 export const activeSchoolsEn = schools
   .filter((s) => articlesEnOf(s.code).length > 0)

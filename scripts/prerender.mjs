@@ -180,6 +180,14 @@ async function main() {
     .map((r) => `  <url>\n    <loc>${r.url}</loc>\n${r.lastmod ? `    <lastmod>${r.lastmod}</lastmod>\n` : ''}  </url>\n`)
     .join('');
   writeFileSync(sitemapPath, readFileSync(sitemapPath, 'utf-8').replace('</urlset>', () => `${entries}</urlset>`), 'utf-8');
+
+  // 這兩個網址沒有自己的頁面時，導回專區首頁。英文文章兩篇以上會有 /en/campus，就不用導
+  const serveConfigPath = resolve(root, 'dist/serve.json');
+  const serveConfig = JSON.parse(readFileSync(serveConfigPath, 'utf-8'));
+  for (const source of ['/en/campus', '/campus/school']) {
+    if (!campusRoutes.some((r) => r.path === source)) serveConfig.redirects.push({ source, destination: '/campus', type: 302 });
+  }
+  writeFileSync(serveConfigPath, JSON.stringify(serveConfig, null, 2), 'utf-8');
 }
 
 main().catch((err) => {
