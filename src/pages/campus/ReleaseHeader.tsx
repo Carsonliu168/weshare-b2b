@@ -5,9 +5,10 @@ import { activeSchools, articles, type CampusArticle } from '../../data/campus';
 import { readSaved } from '../../lib/savedReleases';
 import { useFitText } from '../../lib/useFitText';
 
-type Panel = 'search' | 'menu';
+type Panel = 'search' | 'menu' | 'en';
 
 const iconButton = 'p-1.5 text-[#3C4043] hover:text-[#0F4C81]';
+const enButton = 'p-1.5 text-[15px] text-[#3C4043] hover:text-[#0F4C81]';
 const menuLink = 'block py-2.5 hover:text-[#0F4C81]';
 const menuTitle = 'pt-4 pb-1 text-[13px] font-bold tracking-[0.05em] text-[#0F4C81]';
 
@@ -39,7 +40,7 @@ function Results({ items }: { items: CampusArticle[] }) {
   );
 }
 
-// enPath 是這篇自己的英文版，沒有英文版就不顯示 EN（不可以連到別篇的英文頁）
+// enPath 是這篇自己的英文版，沒有英文版時點 EN 只跳出說明卡片（不可以連到別篇的英文頁）
 // 維訊電訊（Weshare Wire）刊物的標頭，用在完整新聞稿頁：左邊 Logo 與刊名，右邊搜尋、選單，下方雙細線與內文同寬
 export default function ReleaseHeader({ enPath }: { enPath?: string }) {
   const { pathname } = useLocation();
@@ -74,16 +75,29 @@ export default function ReleaseHeader({ enPath }: { enPath?: string }) {
           <button onClick={() => toggle('menu')} aria-label="選單" aria-expanded={panel === 'menu'} className={iconButton}>
             {panel === 'menu' ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
-          {enPath && (
-            <Link to={enPath} hrefLang="en" aria-label="English" className="p-1.5 text-[15px] text-[#3C4043] hover:text-[#0F4C81]">
-              EN
-            </Link>
+          {enPath ? (
+            <Link to={enPath} hrefLang="en" aria-label="English" className={enButton}>EN</Link>
+          ) : (
+            <button onClick={() => toggle('en')} aria-label="English" aria-expanded={panel === 'en'} className={enButton}>EN</button>
           )}
         </nav>
       </div>
       <div aria-hidden="true" className="max-w-3xl mx-auto h-[5px] border-y border-t-[#3C4043] border-b-[#8A8F98]" />
 
-      {panel && (
+      {panel === 'en' && (
+        <>
+          {/* 點卡片以外的地方就關閉 */}
+          <div className="fixed inset-0 print:hidden" onClick={() => setPanel(null)} />
+          <div className="relative max-w-3xl mx-auto print:hidden">
+            <div role="status" className="absolute right-0 top-2 rounded border border-[#E0E0E0] bg-white px-5 py-4 shadow-lg">
+              <p className="font-bold text-[#1A1A1A]">國際版 International Edition</p>
+              <p className="mt-1 text-sm text-[#5F6368]">本篇目前僅提供中文版</p>
+            </div>
+          </div>
+        </>
+      )}
+
+      {(panel === 'search' || panel === 'menu') && (
         <div className="absolute inset-x-0 top-full max-h-[70vh] overflow-y-auto border-b border-[#E0E0E0] bg-white px-5 md:px-6 pb-5 shadow-lg print:hidden">
           <div className="max-w-3xl mx-auto">
             {panel === 'search' ? (
