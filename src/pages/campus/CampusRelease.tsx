@@ -47,7 +47,7 @@ export default function CampusRelease() {
           <div className="min-w-0 overflow-hidden leading-normal">
             <p className="-ml-[1.5em] flex flex-wrap">
               {[
-                ['維訊電訊', '編輯部', a.dateline].filter(Boolean).join(' · '),
+                '維訊數媒編輯部',
                 <time key="time" dateTime={a.releaseTime ? `${a.date}T${a.releaseTime}+08:00` : a.date}>
                   {a.date.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, '$1年$2月$3日')} {a.releaseTime} 發佈
                 </time>,

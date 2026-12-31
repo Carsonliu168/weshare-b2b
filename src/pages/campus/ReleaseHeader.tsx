@@ -42,7 +42,7 @@ function Results({ items }: { items: CampusArticle[] }) {
 }
 
 // enPath 是這篇自己的英文版，沒有英文版時點 EN 只跳出說明卡片（不可以連到別篇的英文頁）
-// 維訊電訊（Weshare Wire）刊物的標頭，用在完整新聞稿頁：左邊 Logo 與刊名，右邊搜尋、選單，下方雙細線與內文同寬
+// 維訊數媒（Weshare Wire）刊物的標頭，用在完整新聞稿頁：左邊 Logo 與刊名，右邊搜尋、選單，下方雙細線與內文同寬
 export default function ReleaseHeader({ enPath }: { enPath?: string }) {
   const { pathname } = useLocation();
   const brand = useFitText<HTMLSpanElement>(undefined, 0.65);
@@ -63,7 +63,7 @@ export default function ReleaseHeader({ enPath }: { enPath?: string }) {
   return (
     <header className="relative z-20 bg-white px-5 md:px-6">
       <div className="max-w-3xl mx-auto min-h-[64px] py-2 flex items-center justify-between gap-3">
-        <Link to="/campus" aria-label="維訊電訊 Weshare Wire 學校新聞" className="flex-1 min-w-0 flex items-center gap-2">
+        <Link to="/campus" aria-label="維訊數媒 Weshare Wire 學校新聞" className="flex-1 min-w-0 flex items-center gap-2">
           <img src="/logo-icon.png" alt="" width={32} height={32} className="w-8 h-8 object-contain shrink-0" />
           <span ref={brand} className="flex-1 min-w-0 block">
             <span className="block w-max font-masthead text-[1.3125em] leading-none font-bold tracking-[-0.01em] text-[#111111]">Weshare Wire</span>

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 維訊電訊（完整新聞稿頁）的英數字。字體檔放在自己的網站，各種手機和電腦看到的都一樣 */
+/* 維訊數媒（完整新聞稿頁）的英數字。字體檔放在自己的網站，各種手機和電腦看到的都一樣 */
 @font-face {
   font-family: Roboto;
   font-style: normal;
