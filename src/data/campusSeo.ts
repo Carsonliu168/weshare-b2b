@@ -19,12 +19,25 @@ const BRAND = '維訊國際數位';
 const BRAND_EN = 'Weshare International Digital';
 const absolute = (src: string) => (/^https?:/.test(src) ? src : SITE + src);
 
+// 跟 index.html 的公司資料是同一個 @id
+const ORG_ID = `${SITE}/#organization`;
 const publisher = (name: string) => ({
   '@type': 'Organization',
+  '@id': ORG_ID,
   name,
   url: SITE,
   logo: { '@type': 'ImageObject', url: `${SITE}/logo-icon.png` },
 });
+
+// 完整新聞稿頁用的刊物名稱，讓搜尋引擎和 AI 知道是維訊國際數位的刊物
+const weshareWire = {
+  '@type': 'Periodical',
+  '@id': `${SITE}/#weshare-wire`,
+  name: 'Weshare Wire',
+  alternateName: '維訊數媒',
+  url: `${SITE}/campus`,
+  publisher: { '@type': 'Organization', '@id': ORG_ID, name: BRAND, alternateName: BRAND_EN, url: SITE },
+};
 const indexAlternates = hasIndexEn ? { zh: '/campus', en: '/en/campus' } : undefined;
 const schoolAlternates = (code: string) =>
   hasIndexEn && articlesOf(code).length > 0 && articlesEnOf(code).length > 0
@@ -95,6 +108,7 @@ const releasePages: PageSeo[] = articles
       image: [absolute(a.image ?? '/og-image-v3.png')],
       author: { '@type': 'EducationalOrganization', name: a.school.name, ...(a.school.website && { url: a.school.website }) },
       publisher: publisher(BRAND),
+      isPartOf: weshareWire,
       mainEntityOfPage: `${SITE}/campus/${a.id}/press`,
       isBasedOn: isHomepage(a.sourceUrl) ? undefined : a.sourceUrl,
     },
