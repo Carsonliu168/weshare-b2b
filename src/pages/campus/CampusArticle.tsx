@@ -24,6 +24,11 @@ export default function CampusArticle() {
   // 有完整新聞稿的文章，來源只在文末標一次，照片下只放圖說
   const hasRelease = a.releaseBody.length > 0;
   const sourceLabel = isHomepage(a.sourceUrl) ? '學校網站' : '原文';
+  const sourceLink = (
+    <a href={a.sourceUrl} target="_blank" rel="noopener" className="inline-block text-gold underline">
+      {new URL(a.sourceUrl).hostname}
+    </a>
+  );
 
   return (
     <CampusLayout>
@@ -130,13 +135,15 @@ export default function CampusArticle() {
         )}
 
         <p className="mt-8 border-t border-white/10 pt-5 text-sm text-white/70 leading-relaxed break-words">
-          {hasRelease
-            ? `新聞稿${a.photos.length > 0 && !a.photoNote ? '及照片' : ''}提供：${a.school.name}（${sourceLabel}：`
-            : `${sourceLabel}：${a.school.name}官網，`}
-          <a href={a.sourceUrl} target="_blank" rel="noopener" className="inline-block text-gold underline">
-            {new URL(a.sourceUrl).hostname}
-          </a>
-          {hasRelease && '）'}
+          {hasRelease ? (
+            <>
+              新聞稿{a.photos.length > 0 && !a.photoNote && '及照片'}提供：{a.school.name}
+              {/* 括號整段不拆開，手機上固定放第二行 */}
+              <span className="block -ml-[0.5em] whitespace-nowrap sm:ml-0 sm:inline-block">（{sourceLabel}：{sourceLink}）</span>
+            </>
+          ) : (
+            <>{sourceLabel}：{a.school.name}官網，{sourceLink}</>
+          )}
           {hasRelease && a.photos.length > 0 && a.photoNote && <span className="block">{a.photoNote}</span>}
         </p>
         <Link to="/campus" className="inline-block mt-6 py-2 text-sm text-gold">← 回學校新聞專區</Link>

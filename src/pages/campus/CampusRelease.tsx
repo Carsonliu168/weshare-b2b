@@ -73,11 +73,12 @@ export default function CampusRelease() {
 
         <p className="mt-10 border-t border-[#E0E0E0] pt-5 text-sm text-[#5F6368] leading-relaxed break-words">
           {/* 來源只在文末標一次；照片另有來源說明時才分開寫 */}
-          新聞稿{a.photos.length > 0 && !a.photoNote && '及照片'}提供：{a.school.name}（{isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：
-          <a href={a.sourceUrl} target="_blank" rel="noopener" className={`${link} inline-block`}>
-            {new URL(a.sourceUrl).hostname}
-          </a>
-          ）
+          新聞稿{a.photos.length > 0 && !a.photoNote && '及照片'}提供：{a.school.name}
+          {/* 括號整段不拆開，手機上固定放第二行 */}
+          <span className="block -ml-[0.5em] whitespace-nowrap sm:ml-0 sm:inline-block">
+            （{isHomepage(a.sourceUrl) ? '學校網站' : '原文'}：
+            <a href={a.sourceUrl} target="_blank" rel="noopener" className={link}>{new URL(a.sourceUrl).hostname}</a>）
+          </span>
           {a.photos.length > 0 && a.photoNote && <span className="block">{a.photoNote}</span>}
         </p>
         <p className="mt-2 text-[13px] text-[#5F6368] leading-relaxed">
