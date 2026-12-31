@@ -14,6 +14,7 @@ export const CATEGORY_EN: Record<string, string> = {
 export interface School {
   code: string; // 網址用的英文代號
   name: string;
+  shortName?: string; // 圖說用的簡稱，例：朝陽科大；沒填就用全名
   nameEn?: string; // 有英文版文章的學校必填
   website?: string;
 }
@@ -63,6 +64,8 @@ export interface CampusArticle {
   // 完整新聞稿（選填）：有填 releaseBody 才會產生 /campus/<id>/press，文章頁下方也會出現連結
   releaseTitle?: string;
   releaseBody: string[];
+  dateline?: string; // 完整新聞稿開頭的地點，例：台中訊
+  releaseTime?: string; // 完整新聞稿實際上線的時間，例：17:14
   coverageZh?: CoverageZh[];
   coverage?: Coverage[]; // 海外刊登，完整清單在英文頁；中文頁只列勾選 linkZh 的媒體連結
   // 英文版（選填）：有填 bodyEn 才會產生 /en/campus/ 的英文頁，這時英文標題和摘要必填

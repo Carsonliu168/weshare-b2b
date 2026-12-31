@@ -17,6 +17,8 @@ export default {
       },
       fontFamily: {
         'playfair': ['Playfair Display', 'serif'],
+        'masthead': ['Libre Baskerville', 'Georgia', 'serif'],
+        'wire': ['Roboto', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
         'inter': ['Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
       },
       animation: {

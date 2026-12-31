@@ -64,6 +64,11 @@ content:
         label: 完整新聞稿（可不填）
         description: 填了才會產生新聞稿頁，文章頁下方會出現連結；貼學校提供的全文，換行就是新的一段
         type: text
+      - { name: dateline, label: 新聞稿開頭地點（例：台中訊）, type: string }
+      - name: releaseTime
+        label: 新聞稿上線時間（例：17:14）
+        type: string
+        pattern: { regex: '^([01][0-9]|2[0-3]):[0-5][0-9]$', message: 請用 24 小時制，例如 17:14 }
       - name: sourceUrl
         label: 學校官網原文連結
         type: string
@@ -223,6 +228,7 @@ content:
       primary: name
     fields:
       - { name: name, label: 學校名稱, type: string, required: true }
+      - { name: shortName, label: 學校簡稱（圖說用，可不填）, type: string }
       - { name: nameEn, label: 英文校名（有英文版文章時必填）, type: string }
       - name: code
         label: 英文代號（會出現在網址）
