@@ -29,7 +29,7 @@ export default function CampusRelease() {
   const titleLines = a.releaseTitle!.split('\u3000');
 
   return (
-    <ReleaseLayout>
+    <ReleaseLayout enPath={a.bodyEn.length > 0 ? `/en/campus/${a.id}` : undefined}>
       <article className="max-w-3xl mx-auto">
         <p className="mb-2 text-[13px] font-bold tracking-[0.04em] text-[#0F4C81]">
           {a.field || a.categories[0]}・CAMPUS WIRE

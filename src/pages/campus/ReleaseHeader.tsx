@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
-import { activeSchools, articles, newsroomEnPath, type CampusArticle } from '../../data/campus';
+import { activeSchools, articles, type CampusArticle } from '../../data/campus';
 import { readSaved } from '../../lib/savedReleases';
 import { useFitText } from '../../lib/useFitText';
 
@@ -39,8 +39,9 @@ function Results({ items }: { items: CampusArticle[] }) {
   );
 }
 
-// 維訊電訊（Weshare Wire）刊物的標頭，用在完整新聞稿頁：左邊 Logo 與刊名，右邊搜尋、選單、英文區，下方雙細線與內文同寬
-export default function ReleaseHeader() {
+// enPath 是這篇自己的英文版，沒有英文版就不顯示 EN（不可以連到別篇的英文頁）
+// 維訊電訊（Weshare Wire）刊物的標頭，用在完整新聞稿頁：左邊 Logo 與刊名，右邊搜尋、選單，下方雙細線與內文同寬
+export default function ReleaseHeader({ enPath }: { enPath?: string }) {
   const { pathname } = useLocation();
   const brand = useFitText<HTMLSpanElement>(undefined, 0.65);
   const [panel, setPanel] = useState<Panel | null>(null);
@@ -73,8 +74,8 @@ export default function ReleaseHeader() {
           <button onClick={() => toggle('menu')} aria-label="選單" aria-expanded={panel === 'menu'} className={iconButton}>
             {panel === 'menu' ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
-          {newsroomEnPath && (
-            <Link to={newsroomEnPath} hrefLang="en" aria-label="English" className="p-1.5 text-[15px] text-[#3C4043] hover:text-[#0F4C81]">
+          {enPath && (
+            <Link to={enPath} hrefLang="en" aria-label="English" className="p-1.5 text-[15px] text-[#3C4043] hover:text-[#0F4C81]">
               EN
             </Link>
           )}
@@ -106,7 +107,6 @@ export default function ReleaseHeader() {
                 {activeSchools.map((s) => (
                   <Link key={s.code} to={`/campus/school/${s.code}`} className={menuLink}>{s.name}</Link>
                 ))}
-                {newsroomEnPath && <Link to={newsroomEnPath} className={menuLink}>國際新聞發佈區</Link>}
                 {saved.length > 0 && (
                   <>
                     <p className={menuTitle}>我的收藏</p>
