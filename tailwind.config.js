@@ -23,6 +23,7 @@ export default {
       },
       animation: {
         'marquee': 'marquee 45s linear infinite',
+        'notice': 'notice 2.3s linear forwards',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.6s ease-out forwards',
@@ -34,6 +35,11 @@ export default {
       keyframes: {
         marquee: {
           to: { transform: 'translateX(-50%)' },
+        },
+        // 停 2 秒後淡出
+        notice: {
+          '0%, 87%': { opacity: '1' },
+          '100%': { opacity: '0' },
         },
         pulseGlow: {
           '0%, 100%': { opacity: '0.4' },

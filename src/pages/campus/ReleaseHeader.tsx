@@ -86,10 +86,10 @@ export default function ReleaseHeader({ enPath }: { enPath?: string }) {
 
       {panel === 'en' && (
         <>
-          {/* 點卡片以外的地方就關閉 */}
+          {/* 2 秒後自己淡出；點卡片以外的地方可以提早關閉 */}
           <div className="fixed inset-0 print:hidden" onClick={() => setPanel(null)} />
           <div className="relative max-w-3xl mx-auto print:hidden">
-            <div role="status" className="absolute right-0 top-2 rounded border border-[#E0E0E0] bg-white px-5 py-4 shadow-lg">
+            <div role="status" onAnimationEnd={() => setPanel(null)} className="animate-notice absolute right-0 top-2 rounded border border-[#E0E0E0] bg-white px-5 py-4 shadow-lg">
               <p className="font-bold text-[#1A1A1A]">國際版 International Edition</p>
               <p className="mt-1 text-sm text-[#5F6368]">本篇目前僅提供中文版</p>
             </div>
