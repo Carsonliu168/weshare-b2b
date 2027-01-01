@@ -73,8 +73,8 @@ function Section1() {
 }
 
 const pressShots = [
-  { name: 'AP News', zh: '美聯社', src: '/press-ap.jpg' },
-  { name: 'Reuters', zh: '路透社', src: '/press-reuters.jpg' },
+  { name: 'AP News', zh: '美聯社', src: '/press-ap-tunghai.jpg', alt: '東海大學工業設計學系新聞稿在 AP News 的刊登截圖' },
+  { name: 'Reuters', zh: '路透社', src: '/press-reuters.jpg', alt: 'Reuters 刊登截圖' },
 ];
 
 function Section2() {
@@ -86,9 +86,9 @@ function Section2() {
       tinted
     >
       <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-        {pressShots.map(({ name, zh, src }) => (
+        {pressShots.map(({ name, zh, src, alt }) => (
           <figure key={name} className="border border-navy/15 rounded-md overflow-hidden bg-white">
-            <img src={src} alt={`${name} 刊登截圖`} className="w-full h-44 md:h-64 object-cover object-top" />
+            <img src={src} alt={alt} className="w-full aspect-[13/9] object-cover object-top" />
             <figcaption className="px-4 py-2.5 border-t border-navy/15 text-sm text-text-muted">
               <span className="font-semibold text-navy">{name}</span> {zh}
             </figcaption>
